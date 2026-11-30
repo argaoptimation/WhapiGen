@@ -144,17 +144,55 @@ window.addEventListener("DOMContentLoaded", () => {
     requestAnimationFrame(raf);
   }
 
-  // Hero: chat en vivo estilo WhatsApp realista
+  // Iconos SVG compartidos para simulación realista de WhatsApp
+  const blueDoubleCheckSvg = `<svg class="wa-double-check" viewBox="0 0 16 11" width="15" height="11" fill="none"><path d="M11.05.5a.65.65 0 0 0-.46.19L5.35 5.93 3.41 4a.65.65 0 1 0-.92.92l2.4 2.4a.65.65 0 0 0 .92 0l5.7-5.7a.65.65 0 0 0-.46-1.12z" fill="#53bdeb"/><path d="M14.05.5a.65.65 0 0 0-.46.19l-5.7 5.7a.65.65 0 1 0 .92.92l5.24-5.24a.65.65 0 0 0-.46-1.12z" fill="#53bdeb"/></svg>`;
+  const grayDoubleCheckSvg = `<svg class="wa-double-check" viewBox="0 0 16 11" width="15" height="11" fill="none"><path d="M11.05.5a.65.65 0 0 0-.46.19L5.35 5.93 3.41 4a.65.65 0 1 0-.92.92l2.4 2.4a.65.65 0 0 0 .92 0l5.7-5.7a.65.65 0 0 0-.46-1.12z" fill="#8696a0"/><path d="M14.05.5a.65.65 0 0 0-.46.19l-5.7 5.7a.65.65 0 1 0 .92.92l5.24-5.24a.65.65 0 0 0-.46-1.12z" fill="#8696a0"/></svg>`;
+  const waSendPlaneSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>`;
+  const waMicIconSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>`;
+  const simSleep = (ms) => new Promise(res => setTimeout(res, ms));
+
+  // Simula tipeo real del usuario en la barra inferior del teléfono antes de enviar
+  async function typeUserInputBar(phoneRoot, text, isCancelled) {
+    const inputSpan = $(".chat-input-placeholder", phoneRoot);
+    const micBtn = $(".chat-mic-btn", phoneRoot);
+    if (!inputSpan) return;
+
+    inputSpan.classList.add("is-typing");
+    inputSpan.textContent = "";
+    if (micBtn) micBtn.innerHTML = waSendPlaneSvg;
+
+    const clean = text.trim();
+    // Velocidad ágil y natural (~22ms por letra, acotada para frases largas)
+    const stepMs = Math.max(14, Math.min(28, Math.floor(720 / Math.max(clean.length, 1))));
+    for (let c = 1; c <= clean.length; c++) {
+      if (isCancelled()) return;
+      inputSpan.textContent = clean.slice(0, c);
+      await simSleep(stepMs);
+    }
+    if (isCancelled()) return;
+    await simSleep(130);
+    if (micBtn) {
+      micBtn.classList.add("send-tap");
+      await simSleep(110);
+      micBtn.classList.remove("send-tap");
+      micBtn.innerHTML = waMicIconSvg;
+    }
+    inputSpan.classList.remove("is-typing");
+    inputSpan.textContent = "Mensaje";
+  }
+
+  // Hero: chat en vivo estilo WhatsApp realista (Usuario tipeando + Bot respondiendo)
   const live = $("#live-chat");
   const typing = $("#typing");
   if (live && typing) {
-    const doubleCheckSvg = `<svg class="wa-double-check" viewBox="0 0 16 11" width="15" height="11" fill="none"><path d="M11.05.5a.65.65 0 0 0-.46.19L5.35 5.93 3.41 4a.65.65 0 1 0-.92.92l2.4 2.4a.65.65 0 0 0 .92 0l5.7-5.7a.65.65 0 0 0-.46-1.12z" fill="#53bdeb"/><path d="M14.05.5a.65.65 0 0 0-.46.19l-5.7 5.7a.65.65 0 1 0 .92.92l5.24-5.24a.65.65 0 0 0-.46-1.12z" fill="#53bdeb"/></svg>`;
+    const heroPhone = live.closest(".phone");
+    const heroStatus = heroPhone ? $(".chat-header-status", heroPhone) : null;
 
     const msgs = [
       { t:"out", s:"Hola, quiero saber cómo funciona.", time:"10:41" },
       { t:"in",  s:"Automatizamos tus mensajes de WhatsApp con IA 🚀.", time:"10:41" },
       { t:"out", s:"¿Qué se puede automatizar?", time:"10:42" },
-      { t:"in",  s:"El pedido de productos, agendar citas, asesoramiento técnico y mucho más!", time:"10:42" },
+      { t:"in",  s:"El pedido de productos, agendar citas, pre-calificación legal y mucho más!", time:"10:42" },
       { t:"in",  s:"Todo personalizado en base a tu negocio y tus preferencias.", time:"10:42" },
       { t:"out", s:"Muy bueno, ¿cómo puedo saber si sirve en mi caso?", time:"10:43" },
       { 
@@ -167,63 +205,69 @@ window.addEventListener("DOMContentLoaded", () => {
       },
     ];
 
-    let i = 0;
-    const delay = 1700;
-
-    const push = () => {
-      if (i >= msgs.length) {
-        typing.style.display = "none";
-        return;
-      }
-      const item = msgs[i];
-      const el = document.createElement("div");
-      el.className = `msg msg-${item.t}${item.isCard ? ' msg-card' : ''}`;
-      
-      let metaHtml = `<span class="msg-meta"><span class="msg-time">${item.time}</span>`;
-      if (item.t === "out") {
-        metaHtml += `<span class="msg-ticks">${doubleCheckSvg}</span>`;
-      }
-      metaHtml += `</span>`;
-
-      if (item.isCard) {
-        el.innerHTML = `
-          <span>${item.s}</span>
-          ${metaHtml}
-          <div class="msg-card-action">
-            <a href="${item.btnUrl}" target="_blank" rel="noopener noreferrer" class="wa-action-btn">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-              <span>${item.btnText}</span>
-            </a>
-          </div>
-        `;
-      } else {
-        el.innerHTML = `<span>${item.s}</span>${metaHtml}`;
-      }
-
-      live.insertBefore(el, typing);
-      live.scrollTop = live.scrollHeight;
-
-      if (i + 1 < msgs.length) {
-        typing.style.display = "inline-flex";
-        live.scrollTop = live.scrollHeight;
-        setTimeout(() => {
+    (async () => {
+      await simSleep(900);
+      const pendingTicks = [];
+      for (let i = 0; i < msgs.length; i++) {
+        const item = msgs[i];
+        if (item.t === "out") {
+          await typeUserInputBar(heroPhone, item.s, () => false);
+        } else {
+          // Al leer el bot, marcamos en azul los tildes previos
+          while (pendingTicks.length) {
+            const tk = pendingTicks.shift();
+            if (tk) tk.innerHTML = blueDoubleCheckSvg;
+          }
+          if (heroStatus) {
+            heroStatus.textContent = "escribiendo...";
+            heroStatus.classList.add("typing-now");
+          }
+          typing.style.display = "inline-flex";
+          live.scrollTop = live.scrollHeight;
+          await simSleep(950);
           typing.style.display = "none";
-          i++;
-          setTimeout(push, 400);
-        }, delay);
-      } else {
-        typing.style.display = "none";
-        i++;
-      }
-    };
+          if (heroStatus) {
+            heroStatus.textContent = "en línea";
+            heroStatus.classList.remove("typing-now");
+          }
+        }
 
-    setTimeout(() => {
-      typing.style.display = "inline-flex";
-      setTimeout(() => {
-        typing.style.display = "none";
-        push();
-      }, 700);
-    }, 1000);
+        const el = document.createElement("div");
+        el.className = `msg msg-${item.t} msg-animate${item.isCard ? ' msg-card' : ''}`;
+
+        let metaHtml = `<span class="msg-meta"><span class="msg-time">${item.time}</span>`;
+        if (item.t === "out") {
+          metaHtml += `<span class="msg-ticks">${grayDoubleCheckSvg}</span>`;
+        }
+        metaHtml += `</span>`;
+
+        if (item.isCard) {
+          el.innerHTML = `
+            <span>${item.s}</span>
+            ${metaHtml}
+            <div class="msg-card-action">
+              <a href="${item.btnUrl}" target="_blank" rel="noopener noreferrer" class="wa-action-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                <span>${item.btnText}</span>
+              </a>
+            </div>
+          `;
+        } else {
+          el.innerHTML = `<span>${item.s}</span>${metaHtml}`;
+        }
+
+        live.insertBefore(el, typing);
+        if (item.t === "out") {
+          pendingTicks.push($(".msg-ticks", el));
+        }
+        live.scrollTop = live.scrollHeight;
+        await simSleep(item.t === "out" ? 380 : 520);
+      }
+      while (pendingTicks.length) {
+        const tk = pendingTicks.shift();
+        if (tk) tk.innerHTML = blueDoubleCheckSvg;
+      }
+    })();
   }
 
   // Swipers
@@ -503,17 +547,215 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Tabs demo (fundamental para que NO se vean todos)
+  // ===== Motor de Simulación en Vivo para Pestañas de #demo =====
+  const demoScriptsMap = new Map();
+  let demoSimToken = 0;
+
+  function parseDemoPanel(panel) {
+    if (demoScriptsMap.has(panel.id)) return demoScriptsMap.get(panel.id);
+    const chatBox = $(".chat.small", panel);
+    if (!chatBox) {
+      console.warn("[DemoSim] No se encontró .chat.small en panel:", panel.id);
+      return [];
+    }
+    const steps = [];
+    Array.from(chatBox.children).forEach(node => {
+      if (node.classList.contains("chat-date-pill")) {
+        steps.push({ kind: "date", html: node.innerHTML });
+      } else if (node.classList.contains("msg")) {
+        const isOut = node.classList.contains("msg-out");
+        const clone = node.cloneNode(true);
+        const metaEl = $(".msg-meta", clone);
+        const timeStr = metaEl ? ($(".msg-time", metaEl)?.textContent || "") : "";
+        if (metaEl) metaEl.remove();
+        steps.push({
+          kind: isOut ? "out" : "in",
+          bodyHtml: clone.innerHTML.trim(),
+          plainText: (clone.textContent || "").trim(),
+          time: timeStr
+        });
+      }
+    });
+    demoScriptsMap.set(panel.id, steps);
+    return steps;
+  }
+
+  function resetDemoPanelUI(panel) {
+    const statusEl = $(".chat-header-status", panel);
+    if (statusEl) {
+      statusEl.textContent = "en línea";
+      statusEl.classList.remove("typing-now");
+    }
+    const inputSpan = $(".chat-input-placeholder", panel);
+    if (inputSpan) {
+      inputSpan.classList.remove("is-typing");
+      inputSpan.textContent = "Mensaje";
+    }
+    const micBtn = $(".chat-mic-btn", panel);
+    if (micBtn) {
+      micBtn.classList.remove("send-tap");
+      micBtn.innerHTML = waMicIconSvg;
+    }
+  }
+
+  async function runDemoPanel(panel, instant = false) {
+    if (!panel) {
+      console.warn("[DemoSim] runDemoPanel abortado: panel nulo");
+      return;
+    }
+    const steps = parseDemoPanel(panel);
+    const chatBox = $(".chat.small", panel);
+    if (!chatBox || !steps.length) {
+      console.warn("[DemoSim] runDemoPanel sin pasos en:", panel.id);
+      return;
+    }
+
+    const myToken = ++demoSimToken;
+    const isCancelled = () => myToken !== demoSimToken;
+
+    // Asegurar visibilidad del teléfono frente a IntersectionObserver
+    const phoneEl = $(".phone", panel);
+    if (phoneEl) phoneEl.classList.add("in-view");
+
+    // Reiniciar contenedor y crear burbuja de escribiendo
+    $$(".panel").forEach(resetDemoPanelUI);
+    chatBox.innerHTML = "";
+    const typingEl = document.createElement("div");
+    typingEl.className = "typing-bubble";
+    typingEl.style.display = "none";
+    typingEl.innerHTML = "<span></span><span></span><span></span>";
+    chatBox.appendChild(typingEl);
+
+    const statusEl = $(".chat-header-status", panel);
+    const pendingOutTicks = [];
+
+    for (let idx = 0; idx < steps.length; idx++) {
+      if (isCancelled()) return;
+      const step = steps[idx];
+
+      if (step.kind === "date") {
+        const pill = document.createElement("div");
+        pill.className = "chat-date-pill";
+        pill.innerHTML = step.html;
+        chatBox.insertBefore(pill, typingEl);
+        chatBox.scrollTop = chatBox.scrollHeight;
+        if (!instant && idx > 0) await simSleep(300);
+        continue;
+      }
+
+      if (!instant) {
+        if (step.kind === "out") {
+          await typeUserInputBar(panel, step.plainText, isCancelled);
+          if (isCancelled()) return;
+        } else {
+          // Sofía / el bot lee los mensajes del usuario -> doble tilde azul
+          await simSleep(240);
+          if (isCancelled()) return;
+          while (pendingOutTicks.length) {
+            const tEl = pendingOutTicks.shift();
+            if (tEl) tEl.innerHTML = blueDoubleCheckSvg;
+          }
+          if (statusEl) {
+            statusEl.textContent = "escribiendo...";
+            statusEl.classList.add("typing-now");
+          }
+          typingEl.style.display = "inline-flex";
+          chatBox.scrollTop = chatBox.scrollHeight;
+          const botThinkMs = Math.max(820, Math.min(1350, step.plainText.length * 10));
+          await simSleep(botThinkMs);
+          if (isCancelled()) return;
+          typingEl.style.display = "none";
+          if (statusEl) {
+            statusEl.textContent = "en línea";
+            statusEl.classList.remove("typing-now");
+          }
+        }
+      }
+
+      const msgDiv = document.createElement("div");
+      msgDiv.className = `msg msg-${step.kind}${instant ? "" : " msg-animate"}`;
+      const ticksSvg = instant ? blueDoubleCheckSvg : grayDoubleCheckSvg;
+      const metaHtml = `<span class="msg-meta"><span class="msg-time">${step.time}</span>${step.kind === "out" ? `<span class="msg-ticks">${ticksSvg}</span>` : ""}</span>`;
+      msgDiv.innerHTML = `<span>${step.bodyHtml}</span>${metaHtml}`;
+      chatBox.insertBefore(msgDiv, typingEl);
+
+      if (!instant && step.kind === "out") {
+        pendingOutTicks.push($(".msg-ticks", msgDiv));
+      }
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      if (!instant) {
+        const nextStep = steps[idx + 1];
+        // Si el usuario manda varios mensajes seguidos (ráfaga real), pausa corta; si cambia de turno, pausa natural
+        const pauseMs = (step.kind === "out" && nextStep && nextStep.kind === "out") ? 240 : 480;
+        await simSleep(pauseMs);
+      }
+    }
+
+    while (pendingOutTicks.length) {
+      const tEl = pendingOutTicks.shift();
+      if (tEl) tEl.innerHTML = blueDoubleCheckSvg;
+    }
+  }
+
+  // Pre-parsear todos los paneles al cargar
+  $$("#demo .panel").forEach(parseDemoPanel);
+
+  // Arrancar automáticamente cuando la sección #demo entra en pantalla
+  const demoSec = $("#demo");
+  if (demoSec) {
+    let demoStartedOnce = false;
+    const demoObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !demoStartedOnce) {
+          demoStartedOnce = true;
+          const activePanel = $("#demo .panel.active");
+          if (activePanel) runDemoPanel(activePanel, false);
+        }
+      });
+    }, { threshold: 0.18 });
+    demoObs.observe(demoSec);
+  }
+
+  // Tabs demo interactivos (reinician simulación en vivo al cambiar de rubro)
   $$(".tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
-      // botones
-      $$(".tab-btn").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected","false"); });
-      btn.classList.add("active"); btn.setAttribute("aria-selected","true");
-      // panels
       const target = btn.getAttribute("data-target");
+      if (!target) {
+        console.warn("[DemoTabs] El botón no posee atributo data-target:", btn);
+        return;
+      }
+      const nextPanel = $(target);
+      if (!nextPanel) {
+        console.warn("[DemoTabs] No existe el panel destino:", target);
+        return;
+      }
+      $$(".tab-btn").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected","false"); });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected","true");
       $$(".panel").forEach(p => p.classList.remove("active"));
-      $(target)?.classList.add("active");
+      nextPanel.classList.add("active");
+      runDemoPanel(nextPanel, false);
     });
+  });
+
+  // Botones de control de simulación (Repetir en vivo / Ver chat completo)
+  $("#demoReplayBtn")?.addEventListener("click", () => {
+    const activePanel = $("#demo .panel.active");
+    if (!activePanel) {
+      console.warn("[DemoControls] Repetir abortado: no hay panel activo en #demo");
+      return;
+    }
+    runDemoPanel(activePanel, false);
+  });
+
+  $("#demoSkipBtn")?.addEventListener("click", () => {
+    const activePanel = $("#demo .panel.active");
+    if (!activePanel) {
+      console.warn("[DemoControls] Ver completo abortado: no hay panel activo en #demo");
+      return;
+    }
+    runDemoPanel(activePanel, true);
   });
 
   // Toggle precios (mensual / anual) — usa refreshPrices para respetar el modo ARS
@@ -551,7 +793,7 @@ window.addEventListener("DOMContentLoaded", () => {
   // Typed
   if (window.Typed) {
     new Typed("#typed", {
-      strings: ["pet shops","barberias","centros estéticos","pymes de distintos rubros"],
+      strings: ["estudios jurídicos", "consultorios y clínicas", "comercios y distribuidoras", "centros estéticos", "pymes de distintos rubros"],
       typeSpeed: 36, backSpeed: 18, backDelay: 1300, loop: true,
     });
   }
