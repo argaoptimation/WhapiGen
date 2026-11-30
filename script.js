@@ -189,12 +189,14 @@ window.addEventListener("DOMContentLoaded", () => {
     const heroStatus = heroPhone ? $(".chat-header-status", heroPhone) : null;
 
     const msgs = [
-      { t:"out", s:"Hola, quiero saber cómo funciona.", time:"10:41" },
-      { t:"in",  s:"Automatizamos tus mensajes de WhatsApp con IA 🚀.", time:"10:41" },
-      { t:"out", s:"¿Qué se puede automatizar?", time:"10:42" },
-      { t:"in",  s:"El pedido de productos, agendar citas, pre-calificación legal y mucho más!", time:"10:42" },
-      { t:"in",  s:"Todo personalizado en base a tu negocio y tus preferencias.", time:"10:42" },
-      { t:"out", s:"Muy bueno, ¿cómo puedo saber si sirve en mi caso?", time:"10:43" },
+      { t:"out", s:"hola buenas", time:"10:41" },
+      { t:"out", s:"quiero saber como funciona esto", time:"10:41" },
+      { t:"in",  s:"Hola! Automatizamos tus mensajes de WhatsApp con IA para atender 24/7.", time:"10:41" },
+      { t:"out", s:"y que cosas se pueden automatizar", time:"10:42" },
+      { t:"in",  s:"Toma de pedidos, agendar citas, pre-calificación de consultas y mucho más!", time:"10:42" },
+      { t:"in",  s:"Todo personalizado en base a tu negocio y con tono bien humano.", time:"10:42" },
+      { t:"out", s:"buenisimo", time:"10:43" },
+      { t:"out", s:"como se si sirve en mi caso", time:"10:43" },
       { 
         t:"in", 
         isCard: true, 
