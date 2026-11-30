@@ -118,7 +118,7 @@ body {
 .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
 .brand{display:flex;gap:10px;align-items:center;color:var(--text);text-decoration:none;font-weight:800;flex-shrink:0;white-space:nowrap}
 .brand span{white-space:nowrap}
-.logo2{width:36px;height:36px;flex-shrink:0}
+.logo2{width:38px;height:38px;flex-shrink:0;object-fit:contain;filter:drop-shadow(0 0 6px rgba(0,240,255,0.28))}
 .nav-links{display:flex;gap:clamp(8px, 1.15vw, 18px);align-items:center}
 .nav-links a{color:var(--muted);text-decoration:none;font-weight:600;white-space:nowrap;font-size:clamp(12px, 0.92vw, 14px);transition:color .2s ease}
 .nav-links a[aria-current="page"], .nav-links a:hover{color:var(--text)}
@@ -1471,17 +1471,59 @@ transform: scale(1.05);
 
 /* --- Scroll reveal mejorado: se activa vía GSAP en script.js --- */
 
-/* ── Nav link destacado ── */
+/* ── Nav link destacado (Cápsula Dual de Alto Impacto) ── */
 .nav-links a.nav-highlight {
-  background: linear-gradient(90deg, var(--primary), var(--secondary));
-  color: #071018 !important;
-  padding: 5px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(125deg, #27d78d 0%, #00d2ff 100%);
+  color: #041019 !important;
+  padding: 4px 13px 4px 5px;
   border-radius: 999px;
   font-weight: 800;
   font-size: 13px;
-  transition: opacity .2s;
+  letter-spacing: -0.1px;
+  box-shadow: 0 4px 16px rgba(0, 210, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  position: relative;
+  z-index: 10;
+  pointer-events: auto;
 }
-.nav-links a.nav-highlight:hover { opacity: .88; color: #071018 !important; }
+.nav-links a.nav-highlight:hover {
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 6px 22px rgba(0, 240, 255, 0.45), 0 0 14px rgba(39, 215, 141, 0.35);
+  color: #041019 !important;
+}
+.nav-hl-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #06111d;
+  border: 1px solid rgba(0, 240, 255, 0.45);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+  pointer-events: none;
+}
+.nav-hl-icon svg {
+  display: block;
+  pointer-events: none;
+}
+.nav-hl-chevron {
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1;
+  opacity: 0.75;
+  margin-left: -2px;
+  transition: transform 0.2s ease;
+  pointer-events: none;
+}
+.nav-links a.nav-highlight:hover .nav-hl-chevron {
+  transform: translateX(2px);
+  opacity: 1;
+}
 
 /* ── Cross-promo entre páginas ── */
 .also-offer {
@@ -2538,7 +2580,7 @@ transform: scale(1.05);
   display: block;
   position: relative;
   margin-top: 20px;
-  max-width: 540px;
+  max-width: 565px;
   text-decoration: none;
   border-radius: 18px;
   overflow: hidden;
@@ -2588,18 +2630,18 @@ transform: scale(1.05);
 /* Escenario visual izquierdo (Mini Mockup Web o Núcleo IA) */
 .hws-visual-stage {
   position: relative;
-  width: 68px;
-  height: 62px;
-  border-radius: 14px;
-  background: linear-gradient(145deg, rgba(0, 240, 255, 0.14), rgba(39, 215, 141, 0.08));
-  border: 1px solid rgba(0, 240, 255, 0.32);
+  width: 74px;
+  height: 66px;
+  border-radius: 15px;
+  background: radial-gradient(circle at 50% 35%, rgba(0, 240, 255, 0.2), rgba(7, 17, 29, 0.95));
+  border: 1.5px solid rgba(0, 240, 255, 0.42);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   overflow: hidden;
   pointer-events: none;
-  box-shadow: inset 0 0 18px rgba(0, 240, 255, 0.14);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 0 16px rgba(0, 240, 255, 0.16);
 }
 
 :root[data-theme="light"] .hws-visual-stage {
@@ -2707,25 +2749,51 @@ transform: scale(1.05);
 .hws-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 1px;
+  gap: 6px;
+  margin-top: 2px;
 }
 
 .hws-chip {
-  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
   font-weight: 600;
-  color: #cbd5e1;
+  color: #e2e8f0;
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(0, 240, 255, 0.2);
   border-radius: 999px;
-  padding: 2px 8px;
+  padding: 3px 9px;
   white-space: nowrap;
 }
 
+.hws-chip svg {
+  flex-shrink: 0;
+  display: block;
+  pointer-events: none;
+}
+
 :root[data-theme="light"] .hws-chip {
-  color: #334155;
+  color: #1e293b;
   background: rgba(15, 23, 42, 0.05);
-  border-color: rgba(15, 23, 42, 0.1);
+  border-color: rgba(0, 150, 199, 0.25);
+}
+
+/* Badges vectoriales en Hero */
+.badges li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+.badges li svg {
+  flex-shrink: 0;
+  display: block;
+}
+.fab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Botón / Flecha de acción derecha bien evidente */
