@@ -27,7 +27,7 @@
   --glass:rgba(11,18,32,.55); 
   --ring:0 0 0 6px rgba(42,169,255,.16);
 }
-*{box-sizing:border-box} html,body{height:100%} html{scroll-behavior:smooth}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent} html,body{height:100%} html{scroll-behavior:smooth}
 body{
   margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,Arial;
   background-color:var(--bg);
@@ -2101,9 +2101,8 @@ margin-bottom: 16px;
   border: 1px solid var(--border);
   border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 15px 45px rgba(0,0,0,0.18);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
   display: flex;
   flex-direction: column;
   pointer-events: auto !important;
@@ -2195,13 +2194,13 @@ margin-bottom: 16px;
   height: 100%;
   display: block;
   object-fit: cover;
-  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.3s ease;
-  filter: brightness(0.85) contrast(1.05);
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-.portfolio-card:hover .project-thumb-img {
-  transform: scale(1.08);
-  filter: brightness(1);
+@media (hover: hover) and (pointer: fine) {
+  .portfolio-card:hover .project-thumb-img {
+    transform: scale(1.05);
+  }
 }
 
 .thumb-gradient-overlay {
@@ -2236,9 +2235,8 @@ margin-bottom: 16px;
   top: 14px;
   left: 14px;
   padding: 4px 10px;
-  background: rgba(6, 11, 19, 0.75);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(6, 11, 19, 0.84);
+  border: 1px solid rgba(255,255,255,0.12);
   border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
@@ -2275,9 +2273,12 @@ margin-bottom: 16px;
   position: absolute;
   inset: -8px;
   border-radius: 50%;
-  border: 2px solid rgba(0, 242, 255, 0.55);
-  animation: playPulseRing 2.4s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+  border: 2px solid rgba(0, 242, 255, 0.5);
+  opacity: 0;
   pointer-events: none;
+}
+.swiper-slide-active .play-btn-circle::before {
+  animation: playPulseRing 2.6s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
 }
 
 @keyframes playPulseRing {
@@ -3588,18 +3589,60 @@ margin-bottom: 16px;
   }
 }
 
-/* 10. WCAG 2.2 Accesibilidad: :focus-visible & prefers-reduced-motion */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-[role="button"]:focus-visible {
-  outline: 2px solid var(--turquoise, #00d2b4);
-  outline-offset: 3px;
+/* 10. WCAG 2.2 Accesibilidad: :focus-visible limpio (sin recuadro al tocar en mobile) & prefers-reduced-motion */
+a, button, input, textarea, label, summary, [role="button"] {
+  -webkit-tap-highlight-color: transparent;
 }
-.switch input:focus-visible + .slider {
-  outline: 2px solid var(--turquoise, #00d2b4);
-  outline-offset: 3px;
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible),
+input:focus:not(:focus-visible),
+textarea:focus:not(:focus-visible),
+summary:focus:not(:focus-visible),
+[role="button"]:focus:not(:focus-visible) {
+  outline: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 2px solid var(--turquoise, #00d2b4);
+    outline-offset: 3px;
+  }
+  .switch input:focus-visible + .slider {
+    outline: 2px solid var(--turquoise, #00d2b4);
+    outline-offset: 3px;
+  }
+}
+
+/* Modo adaptativo para celulares gama baja / media-baja (asignado desde JS) */
+html.low-power-device .portfolio-3d-swiper {
+  perspective: none !important;
+}
+html.low-power-device .portfolio-card,
+html.low-power-device .card,
+html.low-power-device .process-step,
+html.low-power-device .why-item {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14) !important;
+}
+html.low-power-device .play-btn-circle::before {
+  animation: none !important;
+  display: none !important;
+}
+html.low-power-device .play-btn-circle {
+  box-shadow: 0 4px 16px rgba(39, 215, 141, 0.35) !important;
+}
+@media (max-width: 990px) {
+  .portfolio-arrow,
+  .project-modal-backdrop {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .project-modal-backdrop {
+    background: rgba(5, 10, 18, 0.92) !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
