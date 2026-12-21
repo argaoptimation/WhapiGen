@@ -973,15 +973,20 @@ transform: scale(1.05);
   align-items: center;
   gap: 6px;
   padding: 6px 8px 8px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   background: transparent;
   flex-shrink: 0;
   z-index: 10;
 }
 .chat-input-pill {
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   background: #2a3942;
   border-radius: 22px;
   padding: 7px 10px;
@@ -996,6 +1001,11 @@ transform: scale(1.05);
 }
 .chat-input-placeholder {
   flex: 1;
+  min-width: 0;
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: clip;
   font-size: 13.5px;
   color: #8696a0;
   user-select: none;
@@ -1012,6 +1022,7 @@ transform: scale(1.05);
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 :root[data-theme="light"] .chat-icon-btn {
   color: #54656f;
@@ -1346,10 +1357,9 @@ transform: scale(1.05);
   width: 750px;
   height: 750px;
   border-radius: 50%;
-  background: radial-gradient(circle at center, rgba(39,215,141,.22) 0%, transparent 65%);
+  background: radial-gradient(circle at center, rgba(39,215,141,.20) 0%, rgba(39,215,141,.07) 38%, transparent 70%);
   top: -250px;
   right: -220px;
-  filter: blur(72px);
   animation: meshFloat1 10s ease-in-out infinite alternate;
 }
 .hero-mesh::after {
@@ -1358,10 +1368,9 @@ transform: scale(1.05);
   width: 620px;
   height: 620px;
   border-radius: 50%;
-  background: radial-gradient(circle at center, rgba(42,169,255,.18) 0%, transparent 65%);
+  background: radial-gradient(circle at center, rgba(42,169,255,.17) 0%, rgba(42,169,255,.06) 38%, transparent 70%);
   bottom: -180px;
   left: -170px;
-  filter: blur(72px);
   animation: meshFloat2 13s ease-in-out infinite alternate;
 }
 @keyframes meshFloat1 {
@@ -3059,7 +3068,8 @@ transform: scale(1.05);
 .chat-input-placeholder {
   overflow: hidden;
   white-space: nowrap;
-  text-overflow: ellipsis;
+  text-overflow: clip;
+  min-width: 0;
 }
 
 .chat-input-placeholder.is-typing {

@@ -229,6 +229,7 @@ window.addEventListener("DOMContentLoaded", () => {
     for (let c = 1; c <= clean.length; c++) {
       if (isCancelled()) return;
       inputSpan.textContent = clean.slice(0, c);
+      inputSpan.scrollLeft = inputSpan.scrollWidth;
       await simSleep(stepMs);
     }
     if (isCancelled()) return;
