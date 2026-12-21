@@ -36,7 +36,7 @@
         track('email_copy', { email: link.getAttribute('data-copy') || '' });
         return;
       }
-      if (link.classList.contains('hero-web-showcase') || link.classList.contains('nav-highlight')) {
+      if (link.classList.contains('hero-web-showcase') || link.classList.contains('nav-highlight') || link.classList.contains('nav-cross-pill')) {
         track('portal_click', { link_label: label, target_href: href });
         return;
       }

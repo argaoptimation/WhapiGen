@@ -126,7 +126,7 @@
   <link rel="preload" href="assets/logo-nav.png" as="image">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-  <link rel="stylesheet" href="styles.css?v=10.1" />
+  <link rel="stylesheet" href="styles.css?v=10.2" />
   <!-- Google tag (gtag.js) - GA4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-RDYGH5PQHE"></script>
   <script>
@@ -176,6 +176,10 @@
         </a>
       </nav>
       <div class="nav-actions">
+        <a href="web/" class="nav-cross-pill" aria-label="Ver Sitios Web y Plataformas">
+          <span>Sitios Web</span>
+          <span class="ncp-arrow" aria-hidden="true">↗</span>
+        </a>
         <a href="https://www.instagram.com/whapigen/" target="_blank" rel="noopener noreferrer" class="nav-social-btn" aria-label="Instagram @whapigen" title="Seguinos en Instagram @whapigen">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="url(#navIgGradHome)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <defs>
@@ -879,7 +883,20 @@
       </div>
     </div>
 
-    <div class="cards grid-4 pricing-cards">
+    <div class="pricing-mobile-nav" data-pricing-nav="home-pricing">
+      <div class="pricing-swipe-hint" aria-hidden="true">
+        <span>Deslizá o tocá un plan para comparar</span>
+        <span class="psh-arrow">→</span>
+      </div>
+      <div class="pricing-plan-pills" role="tablist" aria-label="Seleccionar plan de precios">
+        <button type="button" class="plan-pill active" data-plan-idx="0">Esencial</button>
+        <button type="button" class="plan-pill" data-plan-idx="1">Premium ★</button>
+        <button type="button" class="plan-pill" data-plan-idx="2">Business</button>
+        <button type="button" class="plan-pill" data-plan-idx="3">Enterprise</button>
+      </div>
+    </div>
+
+    <div class="cards grid-4 pricing-cards" id="home-pricing">
       
       <!-- ESENCIAL -->
       <article class="card price tilt">
@@ -1015,26 +1032,34 @@
 
     </div>
 
-    <!-- Banner Transparencia Meta (WhatsApp Cloud API) -->
-    <div class="meta-pricing-notice">
-      <div class="meta-notice-header">
-        <span class="meta-notice-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-          Transparencia de Costos Meta
+    <!-- Banner Transparencia Meta (WhatsApp Cloud API - compacto y desplegable) -->
+    <details class="meta-pricing-notice">
+      <summary class="meta-notice-summary">
+        <div class="meta-summary-left">
+          <span class="meta-notice-badge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            Costos Meta
+          </span>
+          <span class="meta-notice-title">Facturación directa de WhatsApp Cloud API · Sin sobreprecios</span>
+        </div>
+        <span class="meta-notice-chevron" aria-hidden="true">
+          <span class="mnc-label">Ver detalle</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </span>
-        <h4 class="meta-notice-title">Facturación directa de mensajes y conversaciones en WhatsApp Cloud API</h4>
+      </summary>
+      <div class="meta-notice-body">
+        <p class="meta-notice-text">
+          Meta Platforms (empresa matriz de WhatsApp) factura de forma directa las conversaciones y mensajes salientes (plantillas de marketing, recordatorios automáticos de turnos o avisos de utilidad).
+          <strong>Este importe es 100% independiente de nuestros planes de servicio</strong> y se abona directamente a Meta desde tu tarjeta en Meta Business Manager, <em>sin comisiones ni recargos de intermediarios</em>.
+        </p>
+        <div class="meta-notice-tags">
+          <span class="meta-notice-tag">✓ Tarifa oficial directa de Meta</span>
+          <span class="meta-notice-tag">✓ Ventana de atención 24 hs gratuita</span>
+          <span class="meta-notice-tag">✓ Límites de presupuesto en Business Manager</span>
+          <span class="meta-notice-tag">✓ Sin sobreprecios ni reventa</span>
+        </div>
       </div>
-      <p class="meta-notice-text">
-        Meta Platforms (empresa matriz de WhatsApp) factura de forma directa las conversaciones y mensajes salientes (plantillas de marketing, recordatorios automáticos de turnos o avisos de utilidad). 
-        <strong>Este importe es 100% independiente de nuestros planes de servicio</strong> y se abona directamente a Meta a través de la tarjeta vinculada a tu cuenta comercial de Meta Business Manager. De esta manera, asegurás pagar el costo oficial exacto según el uso real de tu negocio, <em>sin comisiones ni recargos de intermediarios</em>.
-      </p>
-      <div class="meta-notice-tags">
-        <span class="meta-notice-tag">✓ Tarifa oficial directa de Meta</span>
-        <span class="meta-notice-tag">✓ Ventana de atención de 24 hs gratuita por cliente</span>
-        <span class="meta-notice-tag">✓ Control y límites de presupuesto en tu Business Manager</span>
-        <span class="meta-notice-tag">✓ Sin sobreprecios ni comisiones de reventa</span>
-      </div>
-    </div>
+    </details>
 
   </div>
 </section>
@@ -1137,7 +1162,7 @@
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.31/bundled/lenis.min.js" defer></script>
-  <script src="script.js?v=8.1" defer></script>
+  <script src="script.js?v=8.2" defer></script>
   <script src="hero-fx.js?v=2.0" defer></script>
   
   <a href="agendar.html" target="_blank" rel="noopener noreferrer" class="floating-cta visible">

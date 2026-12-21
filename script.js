@@ -163,11 +163,31 @@ $("#themeToggle")?.addEventListener("click", () => {
   localStorage.setItem("theme", next);
 });
 
-// Scroll progress
-window.addEventListener("scroll", () => {
-  const sc = window.scrollY / (document.body.scrollHeight - window.innerHeight);
-  $("#scroll-progress").style.width = `${Math.min(100, sc * 100)}%`;
-});
+// Scroll progress (100% GPU transform: scaleX, passive + rAF para fluidez 90/120 Hz)
+(() => {
+  const bar = $("#scroll-progress");
+  if (!bar) return;
+  let maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  let ticking = false;
+
+  const updateMax = () => {
+    maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  };
+  const renderBar = () => {
+    ticking = false;
+    const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    bar.style.transform = `scaleX(${progress})`;
+  };
+
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(renderBar);
+    }
+  }, { passive: true });
+  window.addEventListener("resize", updateMax, { passive: true });
+  window.addEventListener("load", () => { updateMax(); renderBar(); }, { once: true });
+})();
 
 window.addEventListener("DOMContentLoaded", () => {
 
@@ -890,19 +910,62 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Scroll reveal bidireccional — IntersectionObserver
+  // Scroll reveal one-shot — IntersectionObserver (sin repaints repetidos al scrollear 90/120 Hz)
   (() => {
     const SEL = '.section-title,.section-subtitle,.card,.case,.review,.phone,.why-item,.process-step,.faq-item';
     document.querySelectorAll('.section:not(.hero)').forEach(sec => {
       sec.querySelectorAll(SEL).forEach((el, i) => {
-        el.style.setProperty('--sr-d', `${Math.min(i, 5) * 0.09}s`);
+        el.style.setProperty('--sr-d', `${Math.min(i, 4) * 0.06}s`);
       });
     });
     const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => e.target.classList.toggle('in-view', e.isIntersecting));
-    }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in-view');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -3% 0px' });
     const fullSel = SEL.split(',').map(s => `.section:not(.hero) ${s}`).join(',');
     document.querySelectorAll(fullSel).forEach(el => obs.observe(el));
+  })();
+
+  // Carrusel horizontal de precios en mobile (sincroniza pills con scroll-snap nativo)
+  (() => {
+    const nav = document.querySelector('[data-pricing-nav="home-pricing"]');
+    const track = document.getElementById('home-pricing');
+    if (!nav || !track) return;
+    const pills = Array.from(nav.querySelectorAll('.plan-pill'));
+    const cards = Array.from(track.querySelectorAll('.card.price'));
+    if (!pills.length || !cards.length) return;
+
+    const setActive = (idx) => {
+      pills.forEach((p, i) => {
+        p.classList.toggle('active', i === idx);
+        p.setAttribute('aria-selected', String(i === idx));
+      });
+    };
+
+    pills.forEach((pill, idx) => {
+      pill.addEventListener('click', () => {
+        setActive(idx);
+        cards[idx]?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+      });
+    });
+
+    const cardObs = new IntersectionObserver((entries) => {
+      let best = null;
+      entries.forEach(entry => {
+        if (entry.isIntersecting && (!best || entry.intersectionRatio > best.intersectionRatio)) {
+          best = entry;
+        }
+      });
+      if (best) {
+        const idx = cards.indexOf(best.target);
+        if (idx >= 0) setActive(idx);
+      }
+    }, { root: track, threshold: [0.55, 0.75] });
+    cards.forEach(c => cardObs.observe(c));
   })();
 
   // FAQ accordion (con aria-expanded WCAG)
