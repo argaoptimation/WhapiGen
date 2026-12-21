@@ -102,7 +102,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-  <link rel="stylesheet" href="../styles.css?v=9.2" />
+  <link rel="stylesheet" href="../styles.css?v=10.0" />
   <style>
     /* ── Portafolio 3D: interactividad y centrado de botones ── */
     .portfolio-3d-swiper {
@@ -874,10 +874,14 @@
   </section>
 
   <!-- MODAL DE PROYECTO / VIDEO -->
-  <div class="project-modal-backdrop" id="projectModal" aria-hidden="true">
+  <div class="project-modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
     <div class="project-modal-dialog">
-      <button class="project-modal-close" id="closeProjectModal" aria-label="Cerrar modal">&times;</button>
+      <button type="button" class="project-modal-close" id="closeProjectModal" aria-label="Cerrar modal">&times;</button>
       <div class="project-modal-video-box">
+        <div class="modal-video-skeleton" id="modalVideoSkeleton" aria-hidden="true">
+          <div class="sk-video-play"></div>
+          <span class="sk-video-label">Cargando demostración...</span>
+        </div>
         <div class="modal-video-placeholder" id="modalVideoPlaceholder">
           <div class="modal-play-icon">
             <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
@@ -885,7 +889,7 @@
           <p class="modal-video-hint" style="margin: 8px 0 0; font-size: 13px;">Video de demostración del sistema</p>
         </div>
         <video id="modalVideoPlayer" class="modal-video-player" controls playsinline style="display:none;"></video>
-        <iframe id="modalVideoIframe" class="modal-video-iframe" style="display:none;" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+        <iframe id="modalVideoIframe" class="modal-video-iframe" title="Demostración de proyecto WHAPIGEN" style="display:none;" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
       </div>
       <div class="project-modal-info">
         <div class="modal-tags" id="modalTags"></div>
@@ -907,17 +911,20 @@
       <p class="section-subtitle">Desde una landing de impacto hasta plataformas complejas de gestión. El precio es orientativo: cada proyecto es único.</p>
 
       <!-- Toggle USD / ARS -->
-      <div class="currency-bar" id="web-currency-wrap" style="visibility:hidden; margin-bottom:24px;">
-        <span>Ver precios en:</span>
-        <div class="currency-opts">
-          <span class="curr-opt active" id="web-curr-usd">USD</span>
-          <label class="switch">
-            <input id="webCurrencyToggle" type="checkbox">
-            <span class="slider"></span>
-          </label>
-          <span class="curr-opt" id="web-curr-ars">ARS</span>
+      <div class="currency-bar is-loading" id="web-currency-wrap" style="margin-bottom:24px;">
+        <div class="sk-currency-pill" id="web-currency-skeleton" aria-hidden="true"></div>
+        <div class="currency-bar-inner">
+          <span>Ver precios en:</span>
+          <div class="currency-opts">
+            <span class="curr-opt active" id="web-curr-usd">USD</span>
+            <label class="switch">
+              <input id="webCurrencyToggle" type="checkbox" aria-label="Cambiar precios entre USD y ARS">
+              <span class="slider"></span>
+            </label>
+            <span class="curr-opt" id="web-curr-ars">ARS</span>
+          </div>
+          <small id="web-rate-info" class="rate-info"></small>
         </div>
-        <small id="web-rate-info" class="rate-info"></small>
       </div>
 
       <div class="cards grid-4 pricing-cards">
@@ -1030,7 +1037,47 @@
         </div>
         <div class="swiper-pagination"></div>
       </div>
-      <div id="reviewsLoading" style="text-align: center; color: var(--muted); padding: 40px 0;">Cargando testimonios de clientes...</div>
+      <div id="reviewsLoading" class="reviews-skeleton-grid" role="status" aria-label="Cargando testimonios de clientes">
+        <div class="skeleton-review-card" aria-hidden="true">
+          <div class="sk-line sk-stars"></div>
+          <div class="sk-line sk-w-100"></div>
+          <div class="sk-line sk-w-90"></div>
+          <div class="sk-line sk-w-65"></div>
+          <div class="sk-author">
+            <div class="sk-avatar"></div>
+            <div class="sk-author-lines">
+              <div class="sk-line sk-w-60"></div>
+              <div class="sk-line sk-w-40"></div>
+            </div>
+          </div>
+        </div>
+        <div class="skeleton-review-card" aria-hidden="true">
+          <div class="sk-line sk-stars"></div>
+          <div class="sk-line sk-w-100"></div>
+          <div class="sk-line sk-w-85"></div>
+          <div class="sk-line sk-w-70"></div>
+          <div class="sk-author">
+            <div class="sk-avatar"></div>
+            <div class="sk-author-lines">
+              <div class="sk-line sk-w-55"></div>
+              <div class="sk-line sk-w-45"></div>
+            </div>
+          </div>
+        </div>
+        <div class="skeleton-review-card" aria-hidden="true">
+          <div class="sk-line sk-stars"></div>
+          <div class="sk-line sk-w-95"></div>
+          <div class="sk-line sk-w-90"></div>
+          <div class="sk-line sk-w-55"></div>
+          <div class="sk-author">
+            <div class="sk-avatar"></div>
+            <div class="sk-author-lines">
+              <div class="sk-line sk-w-60"></div>
+              <div class="sk-line sk-w-35"></div>
+            </div>
+          </div>
+        </div>
+      </div>
       <div style="text-align: center; margin-top: 20px;">
         <a href="../feedback.html" class="btn ghost small">Dejar una reseña</a>
       </div>
@@ -1089,7 +1136,7 @@
       <h2>¿No sabés por dónde empezar?</h2>
       <p>Empezá con un diagnóstico gratuito de 30 minutos. Sin compromiso ni tecnicismos.</p>
       <div class="cta-row">
-        <a class="btn primary" href="../agendar.html" target="_blank">Agendar diagnóstico gratis</a>
+        <a class="btn primary btn-sweep" href="../agendar.html" target="_blank">Agendar diagnóstico gratis</a>
         <a class="btn ghost" href="https://wa.me/5493516435132?text=Hola,%20quiero%20consultar%20por%20una%20p%C3%A1gina%20web" target="_blank">Consultar por WhatsApp</a>
       </div>
       <div class="social-connect-bar">
@@ -1121,19 +1168,19 @@
         <a href="../terminos.html">Términos</a>
       </nav>
     </div>
-    <div class="legal">© <span id="year"></span> WHAPIGEN — nombre comercial de MATELUNA LLORET GABRIEL ADRIAN · CUIT 20-41967325-1 · Córdoba, Argentina. Todos los derechos reservados.</div>
+    <div class="legal">© <span id="year"></span> WHAPIGEN — nombre comercial de MATELUNA LLORET GABRIEL ADRIAN · CUIT 20-41967325-1 · Córdoba, Argentina · <a href="mailto:arga.optimation@gmail.com" class="copy-email-link" data-copy="arga.optimation@gmail.com" title="Clic para copiar el correo" style="color:inherit">arga.optimation@gmail.com</a>. Todos los derechos reservados.</div>
   </footer>
+  <div id="whapi-toast-region" class="whapi-toast-region" aria-live="polite" aria-atomic="true"></div>
 
   <a href="../agendar.html" target="_blank" rel="noopener noreferrer" class="floating-cta visible">
     <span class="fab-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
     <span class="fab-text">Agendar Diagnóstico</span>
   </a>
 
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.31/bundled/lenis.min.js" defer></script>
+  <script src="../hero-fx.js?v=1.0" defer></script>
 
   <script>
     // ── Tema ──────────────────────────────────────────────
@@ -1165,18 +1212,59 @@
     // ── ARS / USD (Web page) ──────────────────────────────
     let webBlueRate = null;
     let webCurrMode = 'USD';
+    const webPrefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const webDesktopFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    function showWebToast(message, type = 'info') {
+      const region = document.getElementById('whapi-toast-region');
+      if (!region) return;
+      const toast = document.createElement('div');
+      toast.className = `whapi-toast whapi-toast--${type}`;
+      toast.textContent = message;
+      region.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.add('show'));
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function animateWebNumber(el, targetText) {
+      if (webPrefersReduced) { el.textContent = targetText; return; }
+      const fromNum = parseFloat(String(el.textContent).replace(/[.,]/g, ''));
+      const toNum = parseFloat(String(targetText).replace(/[.,]/g, ''));
+      if (isNaN(fromNum) || isNaN(toNum) || fromNum === toNum) { el.textContent = targetText; return; }
+      const useLocale = String(targetText).includes('.');
+      const duration = 320;
+      const start = performance.now();
+      el.classList.add('price-updating');
+      const tick = (now) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const cur = Math.round(fromNum + (toNum - fromNum) * eased);
+        el.textContent = useLocale ? cur.toLocaleString('es-AR') : String(cur);
+        if (t < 1) requestAnimationFrame(tick);
+        else { el.textContent = targetText; el.classList.remove('price-updating'); }
+      };
+      requestAnimationFrame(tick);
+    }
 
     async function fetchWebBlue() {
+      const wrap = document.getElementById('web-currency-wrap');
       try {
         const r = await fetch('https://dolarapi.com/v1/dolares/blue');
-        if (!r.ok) return;
+        if (!r.ok) throw new Error('rate unavailable');
         const d = await r.json();
         webBlueRate = parseFloat(d.venta);
         const info = document.getElementById('web-rate-info');
         if (info) info.textContent = `USD Blue Venta: $${webBlueRate.toLocaleString('es-AR')}`;
-        const wrap = document.getElementById('web-currency-wrap');
-        if (wrap) wrap.style.visibility = 'visible';
-      } catch { /* silently fail */ }
+        if (wrap) {
+          wrap.classList.remove('is-loading');
+          wrap.classList.add('is-ready');
+        }
+      } catch {
+        if (wrap) wrap.style.display = 'none';
+      }
     }
 
     function refreshWebPrices() {
@@ -1186,9 +1274,9 @@
         const num = parseFloat(usd);
         if (webCurrMode === 'ARS' && webBlueRate) {
           const rounded = Math.floor((num * webBlueRate) / 500) * 500;
-          el.textContent = rounded.toLocaleString('es-AR');
+          animateWebNumber(el, rounded.toLocaleString('es-AR'));
         } else {
-          el.textContent = num.toLocaleString();
+          animateWebNumber(el, num.toLocaleString('es-AR'));
         }
       });
       document.querySelectorAll('.web-period').forEach(el => {
@@ -1211,40 +1299,81 @@
 
     // ── DOMContentLoaded ──────────────────────────────────
     window.addEventListener('DOMContentLoaded', () => {
-      if (window.Lenis) {
+      if (window.Lenis && webDesktopFine && !webPrefersReduced) {
         const lenis = new Lenis({ duration: 0.95, smoothWheel: true });
-        const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
-        requestAnimationFrame(raf);
+        let lenisRafId = null;
+        const raf = t => {
+          if (document.hidden) { lenisRafId = null; return; }
+          lenis.raf(t);
+          lenisRafId = requestAnimationFrame(raf);
+        };
+        lenisRafId = requestAnimationFrame(raf);
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden && !lenisRafId) lenisRafId = requestAnimationFrame(raf);
+        });
       }
 
-      if (window.VanillaTilt) {
+      if (window.VanillaTilt && webDesktopFine && !webPrefersReduced) {
         VanillaTilt.init(document.querySelectorAll('.tilt'), {
-          max: 10, speed: 400, glare: true, 'max-glare': 0.15
+          max: 8, speed: 400, glare: true, 'max-glare': 0.12
         });
       }
 
-      // Magnetic buttons (efecto sutil y acotado)
-      document.querySelectorAll('.btn.primary, .btn.ghost, .btn.contrast').forEach(btn => {
-        btn.addEventListener('mousemove', e => {
-          const r  = btn.getBoundingClientRect();
-          const dx = Math.max(-3, Math.min(3, (e.clientX - (r.left + r.width  / 2)) * 0.06));
-          const dy = Math.max(-2, Math.min(2, (e.clientY - (r.top  + r.height / 2)) * 0.06));
-          btn.style.transform  = `translate(${dx}px,${dy}px)`;
-          btn.style.transition = 'transform 0.18s ease-out';
+      // Spotlight hover (solo desktop)
+      if (webDesktopFine && !webPrefersReduced) {
+        document.querySelectorAll('.card, .why-item, .process-step').forEach(card => {
+          card.addEventListener('pointermove', e => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+            card.style.setProperty('--my', `${e.clientY - r.top}px`);
+          }, { passive: true });
         });
-        btn.addEventListener('mouseleave', () => {
-          btn.style.transform  = '';
-          btn.style.transition = 'transform 0.35s ease-out';
+      }
+
+      // Magnetic buttons (efecto sutil y acotado, solo desktop)
+      if (webDesktopFine && !webPrefersReduced) {
+        document.querySelectorAll('.btn.primary, .btn.ghost, .btn.contrast').forEach(btn => {
+          btn.addEventListener('mousemove', e => {
+            const r  = btn.getBoundingClientRect();
+            const dx = Math.max(-3, Math.min(3, (e.clientX - (r.left + r.width  / 2)) * 0.06));
+            const dy = Math.max(-2, Math.min(2, (e.clientY - (r.top  + r.height / 2)) * 0.06));
+            btn.style.transform  = `translate(${dx}px,${dy}px)`;
+            btn.style.transition = 'transform 0.18s ease-out';
+          });
+          btn.addEventListener('mouseleave', () => {
+            btn.style.transform  = '';
+            btn.style.transition = 'transform 0.35s ease-out';
+          });
+        });
+      }
+
+      // Copy email toast
+      document.querySelectorAll('.copy-email-link').forEach(link => {
+        link.addEventListener('click', e => {
+          const text = link.getAttribute('data-copy');
+          if (!text || !navigator.clipboard) return;
+          e.preventDefault();
+          navigator.clipboard.writeText(text).then(() => {
+            showWebToast(`Correo copiado: ${text}`, 'success');
+          }).catch(() => { window.location.href = link.href; });
         });
       });
 
-      // FAQ accordion
+      // FAQ accordion (WCAG aria-expanded)
       document.querySelectorAll('.faq-q').forEach(btn => {
+        btn.setAttribute('type', 'button');
+        btn.setAttribute('aria-expanded', 'false');
         btn.addEventListener('click', () => {
           const item = btn.closest('.faq-item');
           const isOpen = item.classList.contains('open');
-          document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
-          if (!isOpen) item.classList.add('open');
+          document.querySelectorAll('.faq-item.open').forEach(i => {
+            i.classList.remove('open');
+            i.querySelector('.faq-q')?.setAttribute('aria-expanded', 'false');
+          });
+          if (!isOpen) {
+            item.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
         });
       });
 
@@ -1313,6 +1442,14 @@
       const modalPlayer = document.getElementById("modalVideoPlayer");
       const modalIframe = document.getElementById("modalVideoIframe");
       const modalPlaceholder = document.getElementById("modalVideoPlaceholder");
+      const modalSkeleton = document.getElementById("modalVideoSkeleton");
+      let lastModalTrigger = null;
+
+      modalIframe?.addEventListener("load", () => {
+        if (modalIframe.src && modalSkeleton) {
+          modalSkeleton.classList.remove("is-visible");
+        }
+      });
 
       function formatVideoUrl(url) {
         if (!url) return "";
@@ -1393,50 +1530,54 @@
         if (data.video && data.video.trim()) {
           const rawUrl = data.video.trim();
           const vUrl = formatVideoUrl(rawUrl);
-          console.log("[Portfolio Debug] Formatted video URL for iframe/player:", vUrl);
 
           if (vUrl.includes("youtube.com") || vUrl.includes("vimeo.com") || vUrl.includes("drive.google.com")) {
             if (modalPlayer) { modalPlayer.style.display = "none"; modalPlayer.pause(); }
+            if (modalSkeleton) modalSkeleton.classList.add("is-visible");
             if (modalIframe) {
               modalIframe.src = vUrl;
               modalIframe.style.display = "block";
             }
             if (modalPlaceholder) modalPlaceholder.style.display = "none";
           } else {
+            if (modalSkeleton) modalSkeleton.classList.remove("is-visible");
             if (modalIframe) { modalIframe.style.display = "none"; modalIframe.src = ""; }
             if (modalPlayer) {
               modalPlayer.src = vUrl;
               modalPlayer.style.display = "block";
-              modalPlayer.play().catch((err) => console.warn("[Portfolio Warning] Video player autoplay blocked:", err));
+              modalPlayer.play().catch(() => {});
             }
             if (modalPlaceholder) modalPlaceholder.style.display = "none";
           }
         } else {
-          console.warn("[Portfolio Warning] Empty video string in openProjectModal, displaying placeholder");
+          if (modalSkeleton) modalSkeleton.classList.remove("is-visible");
           if (modalPlayer) { modalPlayer.style.display = "none"; modalPlayer.pause(); }
           if (modalIframe) { modalIframe.style.display = "none"; modalIframe.src = ""; }
           if (modalPlaceholder) modalPlaceholder.style.display = "flex";
         }
 
+        lastModalTrigger = document.activeElement;
         projectModal.classList.add("open");
         projectModal.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
+        setTimeout(() => closeModalBtn?.focus(), 60);
       }
 
       function closeProjectModal() {
-        if (!projectModal) {
-          console.warn("[Portfolio Warning] projectModal not found on close");
-          return;
-        }
+        if (!projectModal) return;
         projectModal.classList.remove("open");
         projectModal.setAttribute("aria-hidden", "true");
         document.body.style.overflow = "";
+        if (modalSkeleton) modalSkeleton.classList.remove("is-visible");
         if (modalPlayer) {
           modalPlayer.pause();
           modalPlayer.currentTime = 0;
         }
         if (modalIframe) {
           modalIframe.src = "";
+        }
+        if (lastModalTrigger && typeof lastModalTrigger.focus === "function") {
+          lastModalTrigger.focus();
         }
       }
 
@@ -1541,10 +1682,12 @@
               }
             });
           } else {
+            reviewsLoading.className = 'reviews-empty-msg';
             reviewsLoading.textContent = '¡Sé el primero en dejar una reseña!';
           }
         } catch (error) {
           console.error('Error loading reviews:', error);
+          reviewsLoading.className = 'reviews-empty-msg';
           reviewsLoading.textContent = 'No se pudieron cargar los testimonios en este momento.';
         }
       })();

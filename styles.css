@@ -678,7 +678,7 @@ transform: scale(1.05);
   display: flex;
   flex-direction: column;
   background-color: #0b141a;
-  background-image: url('assets/whatsapp-bg-dark.png');
+  background-image: url('assets/whatsapp-bg-dark.webp');
   background-repeat: repeat;
   background-size: 340px auto;
   overflow: hidden;
@@ -686,7 +686,7 @@ transform: scale(1.05);
 }
 :root[data-theme="light"] .phone-screen {
   background-color: #efeae2;
-  background-image: url('assets/whatsapp-bg.png');
+  background-image: url('assets/whatsapp-bg.webp');
   background-repeat: repeat;
   background-size: 340px auto;
 }
@@ -3144,4 +3144,481 @@ transform: scale(1.05);
   transform: translateY(-2px);
   border-color: var(--turquoise, #00F0FF);
   box-shadow: 0 6px 18px rgba(0, 240, 255, 0.18);
+}
+
+
+/* =========================================================================
+   UPGRADE v10: VIEW TRANSITIONS, NOISE, WEBGL HERO, SKELETONS, MARQUEE,
+   SPOTLIGHT HOVER, LIGHT SWEEP, TOASTS & WCAG 2.2 ACCESSIBILITY
+   ========================================================================= */
+
+/* 1. Cross-Document View Transitions (cero JS, degradación automática) */
+@view-transition {
+  navigation: auto;
+}
+
+/* 2. Textura Noise / Grain ultra-sutil (SVG inline, solo desktop) */
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9990;
+    opacity: 0.024;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 200px 200px;
+  }
+}
+
+/* 3. Desktop WebGL Hero Shader Canvas */
+.hero-webgl-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-webgl-canvas.is-ready {
+  opacity: 1;
+}
+.hero > .container {
+  position: relative;
+  z-index: 3;
+}
+
+/* 4. Skeleton Screens (Reseñas, Cotización Dólar Blue, Modal Video) */
+@keyframes whapiShimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.sk-line,
+.sk-avatar,
+.sk-currency-pill,
+.modal-video-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+}
+:root[data-theme="light"] .sk-line,
+:root[data-theme="light"] .sk-avatar,
+:root[data-theme="light"] .sk-currency-pill {
+  background: rgba(11, 31, 36, 0.08);
+}
+
+.sk-line::after,
+.sk-avatar::after,
+.sk-currency-pill::after,
+.modal-video-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.09) 50%,
+    transparent 100%
+  );
+  animation: whapiShimmer 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+:root[data-theme="light"] .sk-line::after,
+:root[data-theme="light"] .sk-avatar::after,
+:root[data-theme="light"] .sk-currency-pill::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.65) 50%,
+    transparent 100%
+  );
+}
+
+.reviews-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  padding: 20px 0 40px;
+}
+@media (max-width: 1023px) {
+  .reviews-skeleton-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .reviews-skeleton-grid .skeleton-review-card:nth-child(3) {
+    display: none;
+  }
+}
+@media (max-width: 639px) {
+  .reviews-skeleton-grid {
+    grid-template-columns: 1fr;
+  }
+  .reviews-skeleton-grid .skeleton-review-card:nth-child(n+2) {
+    display: none;
+  }
+}
+
+.skeleton-review-card {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sk-line {
+  height: 12px;
+  border-radius: 999px;
+}
+.sk-stars { width: 96px; height: 15px; margin-bottom: 4px; }
+.sk-w-100 { width: 100%; }
+.sk-w-95  { width: 95%; }
+.sk-w-90  { width: 90%; }
+.sk-w-85  { width: 85%; }
+.sk-w-70  { width: 70%; }
+.sk-w-65  { width: 65%; }
+.sk-w-60  { width: 60%; }
+.sk-w-55  { width: 55%; }
+.sk-w-45  { width: 45%; }
+.sk-w-40  { width: 40%; }
+.sk-w-35  { width: 35%; }
+
+.sk-author {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sk-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.sk-author-lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.reviews-empty-msg {
+  text-align: center;
+  color: var(--muted);
+  padding: 36px 0;
+}
+
+/* Currency Toggle Skeleton Pill */
+.currency-bar {
+  position: relative;
+}
+.currency-bar-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  transition: opacity 0.3s ease;
+}
+.currency-bar.is-loading .currency-bar-inner {
+  opacity: 0;
+  pointer-events: none;
+}
+.sk-currency-pill {
+  display: none;
+  position: absolute;
+  inset: 4px 0;
+  margin: auto;
+  width: min(260px, 100%);
+  height: 30px;
+  border-radius: 999px;
+}
+.currency-bar.is-loading .sk-currency-pill {
+  display: block;
+}
+
+/* Portfolio Video Modal Skeleton */
+.modal-video-skeleton {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #0b1420;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.modal-video-skeleton.is-visible {
+  opacity: 1;
+}
+.sk-video-play {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 242, 255, 0.35);
+  border-top-color: #00f2ff;
+  animation: whapiSpin 0.85s linear infinite;
+}
+.sk-video-label {
+  font-size: 13px;
+  color: #a7b3c6;
+  font-weight: 500;
+}
+@keyframes whapiSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* 5. Infinite Integrations Marquee (CSS puro) */
+.tech-marquee-band {
+  position: relative;
+  overflow: hidden;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklab, var(--bg-alt) 55%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+.tech-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 14px;
+  animation: whapiMarquee 32s linear infinite;
+}
+.tech-marquee-band:hover .tech-marquee-track {
+  animation-play-state: paused;
+}
+.tech-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 14px;
+}
+.tm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.tm-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  box-shadow: 0 0 8px rgba(0, 191, 138, 0.5);
+  flex-shrink: 0;
+}
+@keyframes whapiMarquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* 6. Spotlight Hover (solo desktop, 100% GPU via custom properties — usa ::after para no pisar el borde animado ::before) */
+@media (hover: hover) and (pointer: fine) {
+  .card,
+  .why-item,
+  .process-step,
+  .meta-pricing-notice {
+    position: relative;
+  }
+  .card::after,
+  .why-item::after,
+  .process-step::after,
+  .meta-pricing-notice::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+      340px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(0, 210, 180, 0.12),
+      transparent 65%
+    );
+    z-index: 0;
+  }
+  :root[data-theme="light"] .card::after,
+  :root[data-theme="light"] .why-item::after,
+  :root[data-theme="light"] .process-step::after,
+  :root[data-theme="light"] .meta-pricing-notice::after {
+    background: radial-gradient(
+      340px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(0, 155, 229, 0.09),
+      transparent 65%
+    );
+  }
+  .card:hover::after,
+  .why-item:hover::after,
+  .process-step:hover::after,
+  .meta-pricing-notice:hover::after {
+    opacity: 1;
+  }
+}
+
+/* 7. Light Sweep sutil en CTA principal */
+.btn-sweep {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-sweep::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -60%;
+  width: 45%;
+  height: 160%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-sweep:hover::after {
+    opacity: 1;
+    animation: whapiSweep 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+@keyframes whapiSweep {
+  0%   { left: -60%; }
+  100% { left: 130%; }
+}
+
+/* 8. Microinteracciones: transición de precios, validación de form y Toasts */
+.value,
+.web-value {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+.price-updating {
+  opacity: 0.78;
+  transform: translateY(-2px);
+}
+
+.field-invalid {
+  border-color: #ff6b6b !important;
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.22) !important;
+  animation: whapiFieldShake 0.32s ease;
+}
+@keyframes whapiFieldShake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-5px); }
+  75%      { transform: translateX(5px); }
+}
+
+.copy-email-link {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.whapi-toast-region {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100001;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+  max-width: min(420px, 92vw);
+}
+.whapi-toast {
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #f4faff;
+  background: rgba(15, 22, 40, 0.94);
+  border: 1px solid rgba(0, 242, 255, 0.28);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: center;
+}
+.whapi-toast.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.whapi-toast--success {
+  border-color: rgba(39, 215, 141, 0.55);
+}
+.whapi-toast--error {
+  border-color: rgba(255, 107, 107, 0.55);
+}
+
+/* 9. Performance Mobile: aligerar blur múltiples en pantallas chicas */
+@media (max-width: 768px) {
+  .navbar,
+  .hero-web-showcase,
+  .collapsible-card-trigger,
+  .meta-pricing-notice {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+}
+
+/* 10. WCAG 2.2 Accesibilidad: :focus-visible & prefers-reduced-motion */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--turquoise, #00d2b4);
+  outline-offset: 3px;
+}
+.switch input:focus-visible + .slider {
+  outline: 2px solid var(--turquoise, #00d2b4);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .tech-marquee-track {
+    animation: none !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+  .tech-marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+  .hero-webgl-canvas {
+    display: none !important;
+  }
 }

@@ -125,7 +125,7 @@
   <link rel="preload" href="assets/logo-nav.png" as="image">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-  <link rel="stylesheet" href="styles.css?v=9.2" />
+  <link rel="stylesheet" href="styles.css?v=10.0" />
 </head>
 <body>
   <!-- Ambient Static Background (0% CPU, Ultra Ligero) -->
@@ -219,7 +219,7 @@
         <p class="hero-tagline">Resolvemos lo que necesitás, y lo que todavía no sabés que necesitás resolver.</p>
         <p class="typed-wrap"><span class="muted">Ideal para </span><span id="typed"></span></p>
         <div class="cta-row">
-          <a class="btn primary" href="https://wa.me/5493516435132?text=Tengo%20un%20negocio%de...">Consulta tu caso</a>
+          <a class="btn primary btn-sweep" href="https://wa.me/5493516435132?text=Hola!%20Tengo%20un%20negocio%20y%20quiero%20consultar%20por%20un%20agente%20de%20WhatsApp">Consulta tu caso</a>
           <button class="btn ghost" id="heroFeaturesBtn">Ver características</button>
         </div>
         <ul class="badges">
@@ -354,6 +354,32 @@
         <div class="glow glow-b"></div>
       </div>
   </section>
+
+  <!-- INTEGRACIONES MARQUEE (CSS puro, pausa al hover y respeta reduced-motion) -->
+  <div class="tech-marquee-band" aria-label="Ecosistema e integraciones compatibles">
+    <div class="tech-marquee-track">
+      <div class="tech-marquee-group">
+        <span class="tm-pill"><span class="tm-dot"></span>WhatsApp Cloud API</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Meta Tech Provider</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Google Calendar</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Mercado Pago</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Google Sheets</span>
+        <span class="tm-pill"><span class="tm-dot"></span>CRM &amp; Cobranzas</span>
+        <span class="tm-pill"><span class="tm-dot"></span>IA Conversacional 24/7</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Webhooks &amp; APIs</span>
+      </div>
+      <div class="tech-marquee-group" aria-hidden="true">
+        <span class="tm-pill"><span class="tm-dot"></span>WhatsApp Cloud API</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Meta Tech Provider</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Google Calendar</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Mercado Pago</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Google Sheets</span>
+        <span class="tm-pill"><span class="tm-dot"></span>CRM &amp; Cobranzas</span>
+        <span class="tm-pill"><span class="tm-dot"></span>IA Conversacional 24/7</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Webhooks &amp; APIs</span>
+      </div>
+    </div>
+  </div>
 
   <!-- SECCIÓN DESPLEGABLE: CARACTERÍSTICAS Y APLICACIONES -->
   <section class="section collapsible-specs-section">
@@ -757,8 +783,46 @@
         <div class="swiper-pagination"></div>
       </div>
       
-      <div id="reviewsLoading" style="text-align: center; color: var(--muted); padding: 40px 0;">
-        Cargando testimonios...
+      <div id="reviewsLoading" class="reviews-skeleton-grid" role="status" aria-label="Cargando testimonios">
+        <div class="skeleton-review-card" aria-hidden="true">
+          <div class="sk-line sk-stars"></div>
+          <div class="sk-line sk-w-100"></div>
+          <div class="sk-line sk-w-90"></div>
+          <div class="sk-line sk-w-65"></div>
+          <div class="sk-author">
+            <div class="sk-avatar"></div>
+            <div class="sk-author-lines">
+              <div class="sk-line sk-w-60"></div>
+              <div class="sk-line sk-w-40"></div>
+            </div>
+          </div>
+        </div>
+        <div class="skeleton-review-card" aria-hidden="true">
+          <div class="sk-line sk-stars"></div>
+          <div class="sk-line sk-w-100"></div>
+          <div class="sk-line sk-w-85"></div>
+          <div class="sk-line sk-w-70"></div>
+          <div class="sk-author">
+            <div class="sk-avatar"></div>
+            <div class="sk-author-lines">
+              <div class="sk-line sk-w-55"></div>
+              <div class="sk-line sk-w-45"></div>
+            </div>
+          </div>
+        </div>
+        <div class="skeleton-review-card" aria-hidden="true">
+          <div class="sk-line sk-stars"></div>
+          <div class="sk-line sk-w-95"></div>
+          <div class="sk-line sk-w-90"></div>
+          <div class="sk-line sk-w-55"></div>
+          <div class="sk-author">
+            <div class="sk-avatar"></div>
+            <div class="sk-author-lines">
+              <div class="sk-line sk-w-60"></div>
+              <div class="sk-line sk-w-35"></div>
+            </div>
+          </div>
+        </div>
       </div>
       
       <div style="text-align: center; margin-top: 20px;">
@@ -773,14 +837,17 @@
     
     <div class="toggles-row">
       <!-- Moneda -->
-      <div class="currency-bar" id="currency-toggle-wrap" style="visibility:hidden">
-        <span>Ver en:</span>
-        <div class="currency-opts">
-          <span class="curr-opt active" id="curr-usd-btn">USD</span>
-          <label class="switch"><input id="currencyToggle" type="checkbox"><span class="slider"></span></label>
-          <span class="curr-opt" id="curr-ars-btn">ARS</span>
+      <div class="currency-bar is-loading" id="currency-toggle-wrap">
+        <div class="sk-currency-pill" id="currency-skeleton" aria-hidden="true"></div>
+        <div class="currency-bar-inner">
+          <span>Ver en:</span>
+          <div class="currency-opts">
+            <span class="curr-opt active" id="curr-usd-btn">USD</span>
+            <label class="switch"><input id="currencyToggle" type="checkbox" aria-label="Cambiar moneda entre USD y ARS"><span class="slider"></span></label>
+            <span class="curr-opt" id="curr-ars-btn">ARS</span>
+          </div>
+          <small id="blue-rate-info" class="rate-info"></small>
         </div>
-        <small id="blue-rate-info" class="rate-info"></small>
       </div>
 
       <div class="toggle-sep"></div>
@@ -1051,19 +1118,17 @@
     </div>
   </div></section>
 
-  <footer class="footer"><div class="container footer-inner"><nav class="f-links"><a href="#home">Inicio</a><a href="#features">Características</a><a href="#usecases">Aplicaciones</a><a href="#demo">Demo</a><a href="web/#portfolio">Portafolio</a><a href="#reviews">Reseñas</a><a href="#pricing">Precios</a><a href="#contact">Contacto</a><a href="https://www.instagram.com/whapigen/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="privacidad.html">Privacidad</a><a href="terminos.html">Términos</a></nav></div><div class="legal">© <span id="year"></span> WHAPIGEN — nombre comercial de MATELUNA LLORET GABRIEL ADRIAN · CUIT 20-41967325-1 · Córdoba, Argentina · <a href="mailto:arga.optimation@gmail.com" style="color:inherit">arga.optimation@gmail.com</a>. Todos los derechos reservados.</div></footer>
+  <footer class="footer"><div class="container footer-inner"><nav class="f-links"><a href="#home">Inicio</a><a href="#features">Características</a><a href="#usecases">Aplicaciones</a><a href="#demo">Demo</a><a href="web/#portfolio">Portafolio</a><a href="#reviews">Reseñas</a><a href="#pricing">Precios</a><a href="#contact">Contacto</a><a href="https://www.instagram.com/whapigen/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="privacidad.html">Privacidad</a><a href="terminos.html">Términos</a></nav></div><div class="legal">© <span id="year"></span> WHAPIGEN — nombre comercial de MATELUNA LLORET GABRIEL ADRIAN · CUIT 20-41967325-1 · Córdoba, Argentina · <a href="mailto:arga.optimation@gmail.com" class="copy-email-link" data-copy="arga.optimation@gmail.com" title="Clic para copiar el correo" style="color:inherit">arga.optimation@gmail.com</a>. Todos los derechos reservados.</div></footer>
+  <div id="whapi-toast-region" class="whapi-toast-region" aria-live="polite" aria-atomic="true"></div>
 
   
 
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/TextPlugin.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.31/bundled/lenis.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-  <script src="script.js?v=7.4" defer></script>
+  <script src="script.js?v=8.0" defer></script>
+  <script src="hero-fx.js?v=1.0" defer></script>
   
   <a href="agendar.html" target="_blank" rel="noopener noreferrer" class="floating-cta visible">
     <span class="fab-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>

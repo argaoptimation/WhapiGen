@@ -2,17 +2,76 @@
 let blueRate = null;
 let currMode = 'USD';
 
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isDesktopFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+function showWhapiToast(message, type = 'info') {
+  let region = document.getElementById('whapi-toast-region');
+  if (!region) {
+    region = document.createElement('div');
+    region.id = 'whapi-toast-region';
+    region.className = 'whapi-toast-region';
+    region.setAttribute('aria-live', 'polite');
+    region.setAttribute('aria-atomic', 'true');
+    document.body.appendChild(region);
+  }
+  const toast = document.createElement('div');
+  toast.className = `whapi-toast whapi-toast--${type}`;
+  toast.textContent = message;
+  region.appendChild(toast);
+  requestAnimationFrame(() => toast.classList.add('show'));
+  setTimeout(() => {
+    toast.classList.remove('show');
+    setTimeout(() => toast.remove(), 300);
+  }, 3200);
+}
+
+function animatePriceNumber(el, targetText) {
+  if (prefersReducedMotion) {
+    el.textContent = targetText;
+    return;
+  }
+  const fromNum = parseFloat(String(el.textContent).replace(/\./g, '').replace(/[^0-9]/g, ''));
+  const toNum = parseFloat(String(targetText).replace(/\./g, '').replace(/[^0-9]/g, ''));
+  if (isNaN(fromNum) || isNaN(toNum) || fromNum === toNum) {
+    el.textContent = targetText;
+    return;
+  }
+  const useLocale = String(targetText).includes('.');
+  const duration = 320;
+  const start = performance.now();
+  el.classList.add('price-updating');
+  const tick = (now) => {
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    const cur = Math.round(fromNum + (toNum - fromNum) * eased);
+    el.textContent = useLocale ? cur.toLocaleString('es-AR') : String(cur);
+    if (t < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      el.textContent = targetText;
+      el.classList.remove('price-updating');
+    }
+  };
+  requestAnimationFrame(tick);
+}
+
 async function fetchBlue() {
+  const wrap = document.getElementById('currency-toggle-wrap');
   try {
     const r = await fetch('https://dolarapi.com/v1/dolares/blue');
-    if (!r.ok) return;
+    if (!r.ok) throw new Error('rate unavailable');
     const d = await r.json();
     blueRate = parseFloat(d.venta);
     const info = document.getElementById('blue-rate-info');
     if (info) info.textContent = `USD Blue Venta: $${blueRate.toLocaleString('es-AR')}`;
-    const wrap = document.getElementById('currency-toggle-wrap');
-    if (wrap) wrap.style.visibility = 'visible';
-  } catch { /* silently fail */ }
+    if (wrap) {
+      wrap.classList.remove('is-loading');
+      wrap.classList.add('is-ready');
+    }
+  } catch {
+    if (wrap) wrap.style.display = 'none';
+  }
 }
 
 function toARS(usdStr) {
@@ -28,19 +87,14 @@ function refreshPrices() {
   document.querySelectorAll('.value').forEach(el => {
     const usd = el.getAttribute(`data-${key}`);
     if (!usd) return;
-    el.textContent = (currMode === 'ARS' && blueRate) ? toARS(usd) : usd;
+    const target = (currMode === 'ARS' && blueRate) ? toARS(usd) : usd;
+    animatePriceNumber(el, target);
   });
   document.querySelectorAll('.period').forEach(el => {
     const raw = el.getAttribute(`data-${key}`) || el.getAttribute('data-monthly') || '';
     el.textContent = (currMode === 'ARS') ? raw.replace('USD', 'ARS') : raw;
   });
 }
-
-// ===== EmailJS config (si usás EmailJS) =====
-const EMAILJS_PUBLIC_KEY = "TU_PUBLIC_KEY";
-const EMAILJS_SERVICE_ID = "TU_SERVICE_ID";
-const EMAILJS_TEMPLATE_ID = "TU_TEMPLATE_ID";
-const DESTINO = "arga.optimation@gmail.com";
 
 const industryToggle = document.getElementById('industryToggle');
 const esteticaElements = document.querySelectorAll('.type-estetica');
@@ -137,11 +191,19 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   }
   
-  // Smooth scroll (Lenis)
-  if (window.Lenis) {
+  // Smooth scroll (Lenis solo en desktop con mouse y sin reduced-motion)
+  if (window.Lenis && isDesktopFinePointer && !prefersReducedMotion) {
     const lenis = new Lenis({ duration: 0.95, smoothWheel: true });
-    const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
-    requestAnimationFrame(raf);
+    let lenisRafId = null;
+    const raf = (t) => {
+      if (document.hidden) { lenisRafId = null; return; }
+      lenis.raf(t);
+      lenisRafId = requestAnimationFrame(raf);
+    };
+    lenisRafId = requestAnimationFrame(raf);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !lenisRafId) lenisRafId = requestAnimationFrame(raf);
+    });
   }
 
   // Iconos SVG compartidos para simulación realista de WhatsApp
@@ -772,23 +834,50 @@ window.addEventListener("DOMContentLoaded", () => {
     refreshPrices();
   });
   
-  // Tilt
-  if (window.VanillaTilt) {
-    VanillaTilt.init($$(".tilt"), { max: 10, speed: 400, glare: true, "max-glare": 0.15 });
+  // Tilt (solo desktop con mouse y sin reduced-motion)
+  if (window.VanillaTilt && isDesktopFinePointer && !prefersReducedMotion) {
+    VanillaTilt.init($$(".tilt"), { max: 8, speed: 400, glare: true, "max-glare": 0.12 });
   }
 
-  // --- Magnetic Buttons (efecto sutil y acotado) ---
-  $$('.btn.primary, .btn.ghost, .btn.contrast').forEach(btn => {
-    btn.addEventListener('mousemove', (e) => {
-      const rect = btn.getBoundingClientRect();
-      const dx = Math.max(-3, Math.min(3, (e.clientX - (rect.left + rect.width  / 2)) * 0.06));
-      const dy = Math.max(-2, Math.min(2, (e.clientY - (rect.top  + rect.height / 2)) * 0.06));
-      btn.style.transform = `translate(${dx}px, ${dy}px)`;
-      btn.style.transition = 'transform 0.18s ease-out';
+  // --- Spotlight Hover (solo desktop, GPU CSS custom props) ---
+  if (isDesktopFinePointer && !prefersReducedMotion) {
+    $$('.card, .meta-pricing-notice').forEach(card => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      }, { passive: true });
     });
-    btn.addEventListener('mouseleave', () => {
-      btn.style.transform = '';
-      btn.style.transition = 'transform 0.35s ease-out';
+  }
+
+  // --- Magnetic Buttons (efecto sutil y acotado, solo desktop) ---
+  if (isDesktopFinePointer && !prefersReducedMotion) {
+    $$('.btn.primary, .btn.ghost, .btn.contrast').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const dx = Math.max(-3, Math.min(3, (e.clientX - (rect.left + rect.width  / 2)) * 0.06));
+        const dy = Math.max(-2, Math.min(2, (e.clientY - (rect.top  + rect.height / 2)) * 0.06));
+        btn.style.transform = `translate(${dx}px, ${dy}px)`;
+        btn.style.transition = 'transform 0.18s ease-out';
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+        btn.style.transition = 'transform 0.35s ease-out';
+      });
+    });
+  }
+
+  // --- Copy-to-Clipboard en correo del footer ---
+  $$('.copy-email-link').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const text = link.getAttribute('data-copy');
+      if (!text || !navigator.clipboard) return;
+      e.preventDefault();
+      navigator.clipboard.writeText(text).then(() => {
+        showWhapiToast(`Correo copiado: ${text}`, 'success');
+      }).catch(() => {
+        window.location.href = link.href;
+      });
     });
   });
 
@@ -815,13 +904,21 @@ window.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(fullSel).forEach(el => obs.observe(el));
   })();
 
-  // FAQ accordion
+  // FAQ accordion (con aria-expanded WCAG)
   $$('.faq-q').forEach(btn => {
+    btn.setAttribute('type', 'button');
+    btn.setAttribute('aria-expanded', 'false');
     btn.addEventListener('click', () => {
       const item = btn.closest('.faq-item');
       const isOpen = item.classList.contains('open');
-      $$('.faq-item.open').forEach(i => i.classList.remove('open'));
-      if (!isOpen) item.classList.add('open');
+      $$('.faq-item.open').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-q')?.setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
     });
   });
 
@@ -830,6 +927,11 @@ window.addEventListener("DOMContentLoaded", () => {
   const formMsg = document.getElementById('formMsg');
 
   if (contactForm) {
+    const requiredFields = $$('input[required], textarea[required]', contactForm);
+    requiredFields.forEach(field => {
+      field.addEventListener('input', () => field.classList.remove('field-invalid'));
+    });
+
     contactForm.addEventListener('submit', function(e) {
       e.preventDefault(); // ESTO evita que la página se recargue
 
@@ -839,35 +941,50 @@ window.addEventListener("DOMContentLoaded", () => {
 
       // 2. Captura de datos
       const formData = new FormData(contactForm);
-      const name = formData.get('name');      
-      const phone = formData.get('phone');    
-      const business = formData.get('business'); 
-      const message = formData.get('message'); 
+      const name = String(formData.get('name') || '').trim();
+      const phone = String(formData.get('phone') || '').trim();
+      const business = String(formData.get('business') || '').trim();
+      const message = String(formData.get('message') || '').trim();
 
-      // 3. Validación
+      // 3. Validación visual por campo
+      let firstInvalid = null;
+      requiredFields.forEach(field => {
+        if (!field.value.trim()) {
+          field.classList.add('field-invalid');
+          if (!firstInvalid) firstInvalid = field;
+        } else {
+          field.classList.remove('field-invalid');
+        }
+      });
+
       if (!name || !phone || !business || !message) {
         if (formMsg) {
-          formMsg.textContent = "Por favor, completá todos los campos.";
-          formMsg.style.color = "red";
+          formMsg.textContent = "Por favor, completá los campos marcados.";
+          formMsg.style.color = "#ff6b6b";
         }
+        showWhapiToast("Completá los campos obligatorios antes de enviar.", "error");
+        firstInvalid?.focus();
         return;
       }
 
       // 4. Armado del mensaje
-      const text = `Hola, quiero que me contacten:%0A` +
-                   `*Nombre:* ${name}%0A` +
-                   `*Empresa:* ${business}%0A` +
-                   `*Número de contacto:* ${phone}%0A` +
-                   `*Consulta:* ${message}`;
+      const text = encodeURIComponent(
+        `Hola, quiero que me contacten:\n` +
+        `*Nombre:* ${name}\n` +
+        `*Empresa:* ${business}\n` +
+        `*Número de contacto:* ${phone}\n` +
+        `*Consulta:* ${message}`
+      );
 
-      // 5. Redirección
+      // 5. Redirección (número personal del titular)
       const myPhone = '5492664405019';
-      window.open(`https://wa.me/${myPhone}?text=${text}`, '_blank');
+      window.open(`https://wa.me/${myPhone}?text=${text}`, '_blank', 'noopener,noreferrer');
 
       if (formMsg) {
         formMsg.textContent = "✅ Abriendo WhatsApp...";
         formMsg.style.color = "var(--primary)";
       }
+      showWhapiToast("Abriendo WhatsApp con tu consulta...", "success");
       
       contactForm.reset();
     });
@@ -952,10 +1069,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
       });
     } else {
+      reviewsLoading.className = 'reviews-empty-msg';
       reviewsLoading.textContent = '¡Sé el primero en dejar una reseña!';
     }
   } catch (error) {
     console.error('Error loading reviews:', error);
+    reviewsLoading.className = 'reviews-empty-msg';
     reviewsLoading.textContent = 'No se pudieron cargar los testimonios en este momento.';
   }
 });
