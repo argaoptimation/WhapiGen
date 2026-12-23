@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es">
 <head>
   <meta charset="utf-8" />
+  <script>(function(){try{var t=localStorage.getItem('theme')||'dark';var d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t==='light'?'light':'dark';}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+  <style>:root[data-theme="light"]{color-scheme:light;background-color:#e6f6f4}:root[data-theme="dark"]{color-scheme:dark;background-color:#0b1220}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Política de Privacidad | WHAPIGEN Argentina</title>
   <meta name="description" content="Política de Privacidad y Tratamiento de Datos Personales de WHAPIGEN.com. Conocé cómo protegemos tu información y la de tus clientes." />
-  <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f7fb">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1220">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" id="meta-theme-color" content="#0b1220">
+  <script>(function(){try{if(localStorage.getItem('theme')==='light'){var m=document.getElementById('meta-theme-color');if(m)m.setAttribute('content','#e6f6f4');}}catch(e){}})();</script>
   <link rel="canonical" href="https://whapigen.com/privacidad.html" />
 
   <!-- Open Graph -->
@@ -36,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   
-  <link rel="stylesheet" href="styles.css?v=8.0" />
+  <link rel="stylesheet" href="styles.css?v=10.4" />
 
   <style>
     /* Estilos específicos para páginas de documentación legal */
@@ -770,14 +772,13 @@
     });
 
     // Theme toggle
-    (() => {
-      const savedTheme = localStorage.getItem('theme') || 'dark';
-      document.documentElement.setAttribute('data-theme', savedTheme);
-    })();
     document.getElementById('themeToggle')?.addEventListener('click', () => {
       const current = document.documentElement.getAttribute('data-theme') || 'light';
       const next = current === 'light' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', next);
+      document.documentElement.style.colorScheme = next === 'light' ? 'light' : 'dark';
+      const metaTc = document.getElementById('meta-theme-color');
+      if (metaTc) metaTc.setAttribute('content', next === 'light' ? '#e6f6f4' : '#0b1220');
       localStorage.setItem('theme', next);
     });
 

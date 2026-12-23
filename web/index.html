@@ -1,12 +1,15 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es">
 <head>
   <meta charset="utf-8" />
+  <script>(function(){try{var t=localStorage.getItem('theme')||'dark';var d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t==='light'?'light':'dark';}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+  <style>:root[data-theme="light"]{color-scheme:light;background-color:#e6f6f4}:root[data-theme="dark"]{color-scheme:dark;background-color:#0b1220}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Desarrollo Web y Plataformas a Medida | WHAPIGEN Argentina</title>
   <meta name="description" content="Diseñamos y desarrollamos tu sitio web o plataforma de gestión 100% a medida. Landing pages, webs corporativas y sistemas desde USD 75. Diagnóstico gratis." />
-  <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1220">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" id="meta-theme-color" content="#0b1220">
+  <script>(function(){try{if(localStorage.getItem('theme')==='light'){var m=document.getElementById('meta-theme-color');if(m)m.setAttribute('content','#e6f6f4');}}catch(e){}})();</script>
   <link rel="canonical" href="https://whapigen.com/web/" />
 
   <!-- Open Graph -->
@@ -102,7 +105,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-  <link rel="stylesheet" href="../styles.css?v=10.3" />
+  <link rel="stylesheet" href="../styles.css?v=10.4" />
   <style>
     /* ── Portafolio 3D: interactividad y centrado de botones ── */
     .portfolio-3d-swiper {
@@ -1218,15 +1221,14 @@
   <script src="../hero-fx.js?v=2.0" defer></script>
 
   <script>
-    // ── Tema ──────────────────────────────────────────────
-    (() => {
-      const t = localStorage.getItem('theme') || 'dark';
-      document.documentElement.setAttribute('data-theme', t);
-    })();
+    // ── Tema (pre-aplicado en <head> sin flash) ───────────
     document.getElementById('themeToggle')?.addEventListener('click', () => {
       const cur  = document.documentElement.getAttribute('data-theme') || 'light';
       const next = cur === 'light' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', next);
+      document.documentElement.style.colorScheme = next === 'light' ? 'light' : 'dark';
+      const metaTc = document.getElementById('meta-theme-color');
+      if (metaTc) metaTc.setAttribute('content', next === 'light' ? '#e6f6f4' : '#0b1220');
       localStorage.setItem('theme', next);
     });
 

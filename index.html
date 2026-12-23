@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es">
 <head>
   <meta charset="utf-8" />
+  <script>(function(){try{var t=localStorage.getItem('theme')||'dark';var d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t==='light'?'light':'dark';}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+  <style>:root[data-theme="light"]{color-scheme:light;background-color:#e6f6f4}:root[data-theme="dark"]{color-scheme:dark;background-color:#0b1220}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Chatbot WhatsApp con IA para negocios | WHAPIGEN Argentina</title>
   <meta name="description" content="Automatizá la atención de tu negocio con agentes de IA para WhatsApp. Turnos, ventas y consultas 24/7. Diagnóstico gratis para pymes argentinas." />
-  <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f7fb">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1220">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" id="meta-theme-color" content="#0b1220">
+  <script>(function(){try{if(localStorage.getItem('theme')==='light'){var m=document.getElementById('meta-theme-color');if(m)m.setAttribute('content','#e6f6f4');}}catch(e){}})();</script>
   <meta name="google-site-verification" content="JsvO1LjpamhljTFIaf0j8aatH8cJm56e5djCC0p0tSQ" />
   <link rel="canonical" href="https://whapigen.com/" />
 
@@ -126,7 +128,7 @@
   <link rel="preload" href="assets/logo-nav.png" as="image">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-  <link rel="stylesheet" href="styles.css?v=10.3" />
+  <link rel="stylesheet" href="styles.css?v=10.4" />
   <!-- Google tag (gtag.js) - GA4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-RDYGH5PQHE"></script>
   <script>
@@ -369,28 +371,48 @@
       </div>
   </section>
 
-  <!-- INTEGRACIONES MARQUEE (CSS puro, pausa al hover y respeta reduced-motion) -->
-  <div class="tech-marquee-band" aria-label="Ecosistema e integraciones compatibles">
+  <!-- INTEGRACIONES Y CAPACIDADES MARQUEE (Bucle infinito continuo sin huecos) -->
+  <div class="tech-marquee-band" aria-label="Capacidades de IA e integraciones compatibles">
     <div class="tech-marquee-track">
       <div class="tech-marquee-group">
-        <span class="tm-pill"><span class="tm-dot"></span>WhatsApp Cloud API</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Presupuestos Automáticos al Instante</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Análisis de Documentos Extensos (RAG)</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Envío de Documentos, Catálogos y PDFs</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Agendado Inteligente de Turnos 24/7</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Pre-calificación de Clientes y Casos</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Lectura de Audios, Fotos y Comprobantes</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Seguimiento y Follow-Up Automático</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Derivación Inteligente a Humanos</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Recordatorios Anti-Ausencias</span>
+        <span class="tm-pill"><span class="tm-dot"></span>WhatsApp Cloud API Oficial</span>
         <span class="tm-pill"><span class="tm-dot"></span>Meta Tech Provider</span>
-        <span class="tm-pill"><span class="tm-dot"></span>Google Calendar</span>
-        <span class="tm-pill"><span class="tm-dot"></span>Mercado Pago</span>
-        <span class="tm-pill"><span class="tm-dot"></span>Google Sheets</span>
-        <span class="tm-pill"><span class="tm-dot"></span>CRM &amp; Cobranzas</span>
-        <span class="tm-pill"><span class="tm-dot"></span>IA Conversacional 24/7</span>
-        <span class="tm-pill"><span class="tm-dot"></span>Webhooks &amp; APIs</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Google Calendar &amp; Google Sheets</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Links de Cobro &amp; Mercado Pago</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Búsqueda en Manuales y Contratos</span>
+        <span class="tm-pill"><span class="tm-dot"></span>CRM &amp; Trazabilidad de Ventas</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Sitios Web &amp; Plataformas a Medida</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Extracción de Datos y OCR</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Webhooks, ERP &amp; APIs</span>
       </div>
       <div class="tech-marquee-group" aria-hidden="true">
-        <span class="tm-pill"><span class="tm-dot"></span>WhatsApp Cloud API</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Presupuestos Automáticos al Instante</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Análisis de Documentos Extensos (RAG)</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Envío de Documentos, Catálogos y PDFs</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Agendado Inteligente de Turnos 24/7</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Pre-calificación de Clientes y Casos</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Lectura de Audios, Fotos y Comprobantes</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Seguimiento y Follow-Up Automático</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Derivación Inteligente a Humanos</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Recordatorios Anti-Ausencias</span>
+        <span class="tm-pill"><span class="tm-dot"></span>WhatsApp Cloud API Oficial</span>
         <span class="tm-pill"><span class="tm-dot"></span>Meta Tech Provider</span>
-        <span class="tm-pill"><span class="tm-dot"></span>Google Calendar</span>
-        <span class="tm-pill"><span class="tm-dot"></span>Mercado Pago</span>
-        <span class="tm-pill"><span class="tm-dot"></span>Google Sheets</span>
-        <span class="tm-pill"><span class="tm-dot"></span>CRM &amp; Cobranzas</span>
-        <span class="tm-pill"><span class="tm-dot"></span>IA Conversacional 24/7</span>
-        <span class="tm-pill"><span class="tm-dot"></span>Webhooks &amp; APIs</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Google Calendar &amp; Google Sheets</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Links de Cobro &amp; Mercado Pago</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Búsqueda en Manuales y Contratos</span>
+        <span class="tm-pill"><span class="tm-dot"></span>CRM &amp; Trazabilidad de Ventas</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Sitios Web &amp; Plataformas a Medida</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Extracción de Datos y OCR</span>
+        <span class="tm-pill"><span class="tm-dot"></span>Webhooks, ERP &amp; APIs</span>
       </div>
     </div>
   </div>
@@ -1162,7 +1184,7 @@
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.31/bundled/lenis.min.js" defer></script>
-  <script src="script.js?v=8.2" defer></script>
+  <script src="script.js?v=8.3" defer></script>
   <script src="hero-fx.js?v=2.0" defer></script>
   
   <a href="agendar.html" target="_blank" rel="noopener noreferrer" class="floating-cta visible">

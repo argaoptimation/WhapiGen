@@ -148,18 +148,21 @@ navToggle?.addEventListener("click", () => {
   navToggle.setAttribute("aria-expanded", String(show));
 });
 
-// Tema
+// Tema (inicializado síncronamente en <head> para evitar destello oscuro->claro)
 (() => {
   const stored = localStorage.getItem("theme");
-  // Si no hay nada guardado, elegimos "dark" por defecto sin preguntar al sistema
-  const initial = stored || "dark"; 
+  const initial = stored || "dark";
   document.documentElement.setAttribute("data-theme", initial);
+  document.documentElement.style.colorScheme = initial === "light" ? "light" : "dark";
 })();
 
 $("#themeToggle")?.addEventListener("click", () => {
   const cur = document.documentElement.getAttribute("data-theme") || "light";
   const next = cur === "light" ? "dark" : "light";
   document.documentElement.setAttribute("data-theme", next);
+  document.documentElement.style.colorScheme = next === "light" ? "light" : "dark";
+  const metaTc = document.getElementById("meta-theme-color");
+  if (metaTc) metaTc.setAttribute("content", next === "light" ? "#e6f6f4" : "#0b1220");
   localStorage.setItem("theme", next);
 });
 

@@ -1,5 +1,6 @@
 /* ===== Theme ===== */
 :root{
+  color-scheme: light;
   --bg:#e6f6f4; /* Base suave con tinte turquesa/menta luminoso */
   --bg-alt:#ffffff; 
   --text:#0b1f24; 
@@ -14,6 +15,7 @@
   --ring:0 0 0 6px rgba(0,191,138,.22);
 }
 :root[data-theme="dark"]{
+  color-scheme: dark;
   --bg:#0b1220; 
   --bg-alt:#0f1628; 
   --text:#e6f0ff; 
@@ -3381,7 +3383,7 @@ margin-bottom: 16px;
   to { transform: rotate(360deg); }
 }
 
-/* 5. Infinite Integrations Marquee (CSS puro) */
+/* 5. Infinite Integrations Marquee (CSS puro, bucle continuo sin saltos ni huecos) */
 .tech-marquee-band {
   position: relative;
   overflow: hidden;
@@ -3389,14 +3391,16 @@ margin-bottom: 16px;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   background: color-mix(in oklab, var(--bg-alt) 55%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
 }
 .tech-marquee-track {
   display: flex;
   width: max-content;
-  gap: 14px;
-  animation: whapiMarquee 32s linear infinite;
+  gap: 0;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  animation: whapiMarquee 66s linear infinite;
 }
 .tech-marquee-band:hover .tech-marquee-track {
   animation-play-state: paused;
@@ -3404,19 +3408,21 @@ margin-bottom: 16px;
 .tech-marquee-group {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 14px;
   padding-right: 14px;
 }
 .tm-pill {
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 8px;
-  padding: 7px 14px;
+  padding: 7px 15px;
   border-radius: 999px;
   font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.01em;
-  color: var(--muted);
+  color: var(--text);
   background: var(--bg-alt);
   border: 1px solid var(--border);
   white-space: nowrap;
@@ -3429,9 +3435,13 @@ margin-bottom: 16px;
   box-shadow: 0 0 8px rgba(0, 191, 138, 0.5);
   flex-shrink: 0;
 }
+.tm-pill:nth-child(even) .tm-dot {
+  background: linear-gradient(135deg, var(--secondary), var(--accent));
+  box-shadow: 0 0 8px rgba(0, 155, 229, 0.5);
+}
 @keyframes whapiMarquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
 }
 
 /* 6. Spotlight Hover (solo desktop, 100% GPU via custom properties — usa ::after para no pisar el borde animado ::before) */
