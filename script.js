@@ -425,48 +425,6 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // --- Desplegable de Características y Aplicaciones ---
-  const specsTrigger = $("#specsTriggerBtn");
-  const specsDrawer = $("#specsDrawer");
-  const triggerLabel = $("#triggerLabelText");
-
-  function toggleSpecs(forceOpen) {
-    if (!specsDrawer || !specsTrigger) return;
-    const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !specsDrawer.classList.contains("active");
-    specsDrawer.classList.toggle("active", shouldOpen);
-    specsTrigger.classList.toggle("active", shouldOpen);
-    specsTrigger.setAttribute("aria-expanded", String(shouldOpen));
-    if (triggerLabel) {
-      triggerLabel.textContent = shouldOpen ? "Ocultar detalles" : "Desplegar detalles";
-    }
-  }
-
-  specsTrigger?.addEventListener("click", () => toggleSpecs());
-  specsTrigger?.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      toggleSpecs();
-    }
-  });
-
-  const openAndScrollToSpecs = (selector) => {
-    toggleSpecs(true);
-    setTimeout(() => {
-      const target = $(selector) || specsDrawer;
-      target?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 160);
-  };
-
-  $("#heroFeaturesBtn")?.addEventListener("click", () => openAndScrollToSpecs("#features"));
-  $("#navLinkFeatures")?.addEventListener("click", (e) => {
-    e.preventDefault();
-    openAndScrollToSpecs("#features");
-  });
-  $("#navLinkUsecases")?.addEventListener("click", (e) => {
-    e.preventDefault();
-    openAndScrollToSpecs("#usecases");
-  });
-
   // --- Modal de Proyectos / Videos (Soporta MP4, YouTube, Vimeo y Google Drive) ---
   const projectModal = $("#projectModal");
   const closeModalBtn = $("#closeProjectModal");
