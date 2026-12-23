@@ -3974,3 +3974,81 @@ details.meta-pricing-notice .meta-notice-tag {
     filter: none !important;
   }
 }
+
+
+/* =========================================================================
+   PORTAFOLIO DUAL: REDIRECCIÓN DIRECTA A SITIOS EN VIVO + LINKS A PLATAFORMAS
+   ========================================================================= */
+.portfolio-card-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.portfolio-visit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--turquoise, #00f2ff);
+  background: rgba(0, 240, 255, 0.08);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  position: relative;
+  z-index: 35;
+  pointer-events: auto !important;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.portfolio-visit-link svg {
+  pointer-events: none;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.portfolio-visit-link:hover {
+  transform: translateY(-1px);
+  background: rgba(0, 240, 255, 0.16);
+  border-color: var(--turquoise, #00f2ff);
+  box-shadow: 0 4px 16px rgba(0, 240, 255, 0.22);
+}
+
+.portfolio-visit-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+:root[data-theme="light"] .portfolio-visit-link {
+  color: #0077b6;
+  background: rgba(0, 150, 199, 0.09);
+  border-color: rgba(0, 150, 199, 0.32);
+}
+
+:root[data-theme="light"] .portfolio-visit-link:hover {
+  background: rgba(0, 150, 199, 0.16);
+  border-color: #0077b6;
+}
+
+.play-btn-circle.direct-site-btn {
+  text-decoration: none;
+}
+
+.play-btn-circle.direct-site-btn svg {
+  margin-left: 0 !important;
+}
+
+.modal-footer-cta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}

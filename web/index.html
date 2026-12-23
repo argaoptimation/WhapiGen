@@ -105,7 +105,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-  <link rel="stylesheet" href="../styles.css?v=10.4" />
+  <link rel="stylesheet" href="../styles.css?v=10.5" />
   <style>
     /* ── Portafolio 3D: interactividad y centrado de botones ── */
     .portfolio-3d-swiper {
@@ -609,14 +609,51 @@
       <div class="portfolio-header">
         <span class="portfolio-badge">Proyectos Reales en Producción</span>
         <h2 class="section-title">Portafolio de Desarrollos</h2>
-        <p class="section-subtitle">Mirá en video cómo funcionan las plataformas y sitios que creamos.</p>
-        <div class="portfolio-hint-pill">▶ Tocá cualquier proyecto para ver la demo · Deslizá ↔</div>
+        <p class="section-subtitle">Visitá los sitios web en vivo o mirá en video cómo operan nuestras plataformas a medida.</p>
+        <div class="portfolio-hint-pill">▶ Mirá las demos en video o visitá los sitios en vivo ↗ · Deslizá ↔</div>
       </div>
 
       <!-- 3D Swiper Coverflow -->
       <div class="swiper portfolio-3d-swiper">
         <div class="swiper-wrapper">
-          <!-- Slide 1: Campus Virtual de Arquitectura (CON-NEUROARQ) -->
+          <!-- Slide 1: SM Refrigeración Córdoba (Sitio Web en Vivo - Redirección Directa) -->
+          <div class="swiper-slide portfolio-card"
+               data-project="sm-refrigeracion"
+               data-title="SM Refrigeración Córdoba — Web, Calculadora &amp; Presupuestador"
+               data-desc="Sitio web profesional para empresa de climatización y service en Córdoba. Incluye calculadora interactiva de frigorías, presupuestador con valores de referencia actualizados, galería de trabajos y conversión directa a WhatsApp."
+               data-tags="Sitio Web en Vivo, Calculadora Interactiva, SEO Local, Conversión WhatsApp"
+               data-url="https://smrefrigeracion.com">
+            <div class="portfolio-media" style="position: relative; width: 100%; height: 220px; overflow: hidden; cursor: pointer;">
+              <div class="project-thumb-wrap" style="position: relative; width: 100%; height: 100%; overflow: hidden; display: block; cursor: pointer;">
+                <img src="../assets/portfolio-smrefrigeracion.webp" alt="SM Refrigeración Córdoba - smrefrigeracion.com" class="project-thumb-img" loading="eager" decoding="async" style="width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block;" />
+                <div class="thumb-gradient-overlay" style="pointer-events: none;"></div>
+                <div class="project-tag" style="pointer-events: none;">🌐 Sitio Web en Vivo</div>
+                <a href="https://smrefrigeracion.com" target="_blank" rel="noopener noreferrer"
+                   class="play-btn-circle direct-site-btn"
+                   style="position: absolute !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%) !important; width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 35; cursor: pointer; border: none; margin: 0;"
+                   title="Visitar smrefrigeracion.com en vivo"
+                   aria-label="Abrir sitio web smrefrigeracion.com en una nueva pestaña">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+              </div>
+            </div>
+            <div class="portfolio-content">
+              <div class="portfolio-tags">
+                <span class="p-tag">SM Refrigeración</span>
+                <span class="p-tag highlight">Calculadora + SEO</span>
+              </div>
+              <h3>SM Refrigeración Córdoba</h3>
+              <p>Web comercial con calculadora de equipos, valores claros en tiempo real y contacto directo.</p>
+              <div class="portfolio-card-footer">
+                <a href="https://smrefrigeracion.com" target="_blank" rel="noopener noreferrer" class="portfolio-visit-link">
+                  <span>Visitar smrefrigeracion.com</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2: Campus Virtual de Arquitectura (CON-NEUROARQ) -->
           <div class="swiper-slide portfolio-card" 
                data-project="campus-arquitectura"
                data-title="Campus Virtual de Arquitectura (CON-NEUROARQ)" 
@@ -906,7 +943,10 @@
         <h3 class="modal-title" id="modalTitle">Título del Proyecto</h3>
         <p class="modal-desc" id="modalDesc">Descripción detallada del desarrollo.</p>
         <div class="modal-footer-cta">
-          <a href="https://wa.me/5493516435132?text=Hola,%20vi%20el%20proyecto%20en%20el%20portafolio%20y%20quiero%20uno%20similar" target="_blank" class="btn primary small">
+          <a href="#" target="_blank" rel="noopener noreferrer" id="modalLiveUrlBtn" class="btn ghost small" style="display:none;">
+            Ir al sitio / plataforma ↗
+          </a>
+          <a href="https://wa.me/5493516435132?text=Hola,%20vi%20el%20proyecto%20en%20el%20portafolio%20y%20quiero%20uno%20similar" target="_blank" rel="noopener noreferrer" class="btn primary small">
             Consultar por este desarrollo
           </a>
         </div>
@@ -1483,6 +1523,9 @@
 
         portfolioSwiper.on('click', (swiper, e) => {
           console.log("[Portfolio Swiper Click] tag:", e.target?.tagName, "class:", e.target?.className, "closestBtn:", e.target?.closest(".open-project-modal"), "closestCard:", e.target?.closest(".portfolio-card"));
+          if (e.target.closest(".direct-site-btn, .portfolio-visit-link")) {
+            return; // Dejar que el enlace nativo <a> abra la URL directamente
+          }
           const openBtn = e.target.closest(".open-project-modal");
           if (openBtn) {
             triggerProjectModalFromEl(openBtn);
@@ -1509,7 +1552,38 @@
       const modalIframe = document.getElementById("modalVideoIframe");
       const modalPlaceholder = document.getElementById("modalVideoPlaceholder");
       const modalSkeleton = document.getElementById("modalVideoSkeleton");
+      const modalLiveUrlBtn = document.getElementById("modalLiveUrlBtn");
       let lastModalTrigger = null;
+
+      // Renderiza automáticamente el botón "Ingresar a plataforma / Visitar sitio" en toda tarjeta que tenga data-url y aún no tenga .portfolio-visit-link
+      document.querySelectorAll(".portfolio-card[data-url]").forEach(card => {
+        const liveUrl = card.getAttribute("data-url")?.trim();
+        if (!liveUrl) return;
+        const contentBox = card.querySelector(".portfolio-content");
+        if (contentBox && !contentBox.querySelector(".portfolio-visit-link")) {
+          const hasVideo = Boolean(card.getAttribute("data-video")?.trim());
+          let hostLabel = "";
+          try { hostLabel = new URL(liveUrl).hostname.replace(/^www\./, ""); } catch {}
+          const btnLabel = hasVideo
+            ? (hostLabel ? `Ingresar (${hostLabel})` : "Ingresar a plataforma")
+            : (hostLabel ? `Visitar ${hostLabel}` : "Visitar sitio web");
+          const footerDiv = document.createElement("div");
+          footerDiv.className = "portfolio-card-footer";
+          footerDiv.innerHTML = `
+            <a href="${liveUrl}" target="_blank" rel="noopener noreferrer" class="portfolio-visit-link">
+              <span>${btnLabel}</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </a>
+          `;
+          contentBox.appendChild(footerDiv);
+        }
+      });
+
+      document.querySelectorAll(".direct-site-btn, .portfolio-visit-link").forEach(linkEl => {
+        linkEl.addEventListener("click", (e) => {
+          e.stopPropagation();
+        });
+      });
 
       modalIframe?.addEventListener("load", () => {
         if (modalIframe.src && modalSkeleton) {
@@ -1557,19 +1631,27 @@
           console.warn("[Portfolio Warning] triggerProjectModalFromEl called with null/undefined element!");
           return;
         }
-        const title = el.getAttribute("data-title") || el.querySelector("[data-title]")?.getAttribute("data-title") || "Proyecto Whapigen";
-        const desc = el.getAttribute("data-desc") || el.querySelector("[data-desc]")?.getAttribute("data-desc") || "";
-        const tags = el.getAttribute("data-tags") || el.querySelector("[data-tags]")?.getAttribute("data-tags") || "";
-        const video = el.getAttribute("data-video") || el.querySelector("[data-video]")?.getAttribute("data-video") || "";
+        const cardRoot = el.closest(".portfolio-card") || el;
+        const title = el.getAttribute("data-title") || cardRoot.getAttribute("data-title") || cardRoot.querySelector("[data-title]")?.getAttribute("data-title") || "Proyecto Whapigen";
+        const desc = el.getAttribute("data-desc") || cardRoot.getAttribute("data-desc") || cardRoot.querySelector("[data-desc]")?.getAttribute("data-desc") || "";
+        const tags = el.getAttribute("data-tags") || cardRoot.getAttribute("data-tags") || cardRoot.querySelector("[data-tags]")?.getAttribute("data-tags") || "";
+        const video = el.getAttribute("data-video") || cardRoot.getAttribute("data-video") || cardRoot.querySelector("[data-video]")?.getAttribute("data-video") || "";
+        const liveUrl = el.getAttribute("data-url") || cardRoot.getAttribute("data-url") || "";
 
-        console.log("[Portfolio Debug] Extracted data:", { title, desc, tags, video });
+        console.log("[Portfolio Debug] Extracted data:", { title, desc, tags, video, liveUrl });
 
-        if (!video) {
-          console.warn("[Portfolio Warning] No video attribute found for element:", el);
+        // Si es solo página web (sin video), redirigir directamente al sitio en nueva pestaña
+        if (!video && liveUrl) {
+          window.open(liveUrl, "_blank", "noopener,noreferrer");
           return;
         }
 
-        openProjectModal({ title, desc, tags, video });
+        if (!video) {
+          console.warn("[Portfolio Warning] No video or data-url attribute found for element:", el);
+          return;
+        }
+
+        openProjectModal({ title, desc, tags, video, liveUrl });
       }
 
       function openProjectModal(data) {
@@ -1580,6 +1662,15 @@
         }
         if (modalTitle) modalTitle.textContent = data.title || "Proyecto Whapigen";
         if (modalDesc) modalDesc.textContent = data.desc || "";
+        if (modalLiveUrlBtn) {
+          if (data.liveUrl && data.liveUrl.trim()) {
+            modalLiveUrlBtn.href = data.liveUrl.trim();
+            modalLiveUrlBtn.style.display = "inline-flex";
+          } else {
+            modalLiveUrlBtn.removeAttribute("href");
+            modalLiveUrlBtn.style.display = "none";
+          }
+        }
         
         if (modalTags) {
           modalTags.innerHTML = "";
@@ -1658,7 +1749,7 @@
       document.querySelectorAll(".portfolio-card").forEach(card => {
         card.addEventListener("click", (e) => {
           console.log("[Portfolio Debug] Click on .portfolio-card container:", card, "target:", e.target);
-          if (e.target.closest(".open-project-modal")) return;
+          if (e.target.closest(".open-project-modal, .direct-site-btn, .portfolio-visit-link")) return;
           if (card.classList.contains("swiper-slide-active") || !card.classList.contains("swiper-slide")) {
             triggerProjectModalFromEl(card);
           }
