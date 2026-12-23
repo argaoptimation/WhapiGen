@@ -4052,3 +4052,39 @@ details.meta-pricing-notice .meta-notice-tag {
   gap: 10px;
   flex-wrap: wrap;
 }
+
+.portfolio-demo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary, #27d78d);
+  background: rgba(39, 215, 141, 0.1);
+  border: 1px solid rgba(39, 215, 141, 0.32);
+  position: relative;
+  z-index: 35;
+  pointer-events: auto !important;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.portfolio-demo-btn svg {
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.portfolio-demo-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(39, 215, 141, 0.18);
+  border-color: var(--primary, #27d78d);
+  box-shadow: 0 4px 16px rgba(39, 215, 141, 0.22);
+}
+
+:root[data-theme="light"] .portfolio-demo-btn {
+  color: #008069;
+  background: rgba(0, 191, 138, 0.1);
+  border-color: rgba(0, 191, 138, 0.32);
+}
